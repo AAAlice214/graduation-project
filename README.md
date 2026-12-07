@@ -6,10 +6,8 @@
 一个**完整可玩**的单局循环：主菜单 → 选角色 → 20 波战斗 → 升级三选一 → 波末商店 → Boss → 结算 → 重开。
 
 <!--
-  ⚠️ 上传 GitHub 前请补两样东西（比任何文字都有说服力）：
-  1. 一张战斗中的 GIF（推荐 8~10 秒，展示击退/顿帧/怪海）
-     放在 docs/images/gameplay.gif，然后把下面这行取消注释
-  2. 一个 Windows Build 传到 Releases，在下方"下载试玩"处贴链接
+  ⚠️ 首屏演示图：录好后把下面这行取消注释即可
+  录制规范见 docs/images/README.md（8~10 秒 / 960 宽 / 12fps / < 5MB）
 
   ![gameplay](docs/images/gameplay.gif)
 -->

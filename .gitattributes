@@ -41,6 +41,7 @@
 *.mov   filter=lfs diff=lfs merge=lfs -text
 *.avi   filter=lfs diff=lfs merge=lfs -text
 *.webm  filter=lfs diff=lfs merge=lfs -text
+*.gif   filter=lfs diff=lfs merge=lfs -text
 
 # ============================================================================
 # 以下 Unity 资产是**文本 YAML**，必须走普通 Git，不能进 LFS。
