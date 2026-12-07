@@ -27,8 +27,8 @@ MonoBehaviour:
   secondaryHitFactor: 0.7
   knockback: 0
   projectileSpeed: 14
-  fireSfx: {fileID: 0}
-  hitSfx: {fileID: 0}
+  fireSfx: {fileID: 8300000, guid: 325f775b8a58f9549a31eb62bfda74a1, type: 3}
+  hitSfx: {fileID: 8300000, guid: e4b56e3327ca93e46a2791e783779f34, type: 3}
   hitFxPrefab: {fileID: 0}
   slashFx:
   - {fileID: 21300000, guid: 0c55988e5e8dd954cb335389039d73a0, type: 3}

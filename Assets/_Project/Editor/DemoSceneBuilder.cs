@@ -165,6 +165,20 @@ namespace BrotatoLike.EditorTools
                 fxPrefix: FX_CUT, fxScale: 0.7f, projectile: deathOrb);
             necro.explosionRadius = 0.6f;   // 单体武器：爆炸半径很小，只是"命中有个爆点"
 
+            // 【12-07】音效引用：通路早在 WeaponBase.cs:377 就有（AudioSource.PlayClipAtPoint），
+            // 但 4 把武器的 fireSfx/hitSfx 一直是 {fileID: 0} —— 有代码没素材，
+            // 这就是"顿帧/击退/震屏都有，唯独没声音"的全部原因。
+            // 按武器质感分别配，不用同一个音效：剑=挥砍、弓=破风、法杖=火球、死灵=暗影。
+            // 放在这里而不是每把武器创建后各写两行 —— 8 个音效集中一处，改起来看得清。
+            sword.fireSfx = LoadClip(ART + "10_SFX/Shoot/Sword2.wav");
+            sword.hitSfx = LoadClip(ART + "10_SFX/Hit/Slash.wav");
+            bow.fireSfx = LoadClip(ART + "10_SFX/Shoot/Whoosh.wav");
+            bow.hitSfx = LoadClip(ART + "10_SFX/Hit/Impact.wav");
+            staff.fireSfx = LoadClip(ART + "10_SFX/Shoot/Fireball.wav");
+            staff.hitSfx = LoadClip(ART + "10_SFX/Hit/Hit3.wav");
+            necro.fireSfx = LoadClip(ART + "10_SFX/Shoot/Magic2.wav");
+            necro.hitSfx = LoadClip(ART + "10_SFX/Hit/Hit6.wav");
+
             return new[] { sword, bow, staff, necro };
         }
 
@@ -1359,6 +1373,15 @@ namespace BrotatoLike.EditorTools
             if (s == null)
                 Debug.LogWarning($"[Demo] 找不到 Sprite（贴图可能还没导入完成）: {path}");
             return s;
+        }
+
+        /// <summary>加载音效。返回 null 不算致命——WeaponBase 里 PlayClipAtPoint(null) 是空操作，不会崩。</summary>
+        static AudioClip LoadClip(string path)
+        {
+            var c = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+            if (c == null)
+                Debug.LogWarning($"[Demo] 找不到音效（音频可能还没导入完成）: {path}");
+            return c;
         }
 
         static void EnsureFolder(string path)

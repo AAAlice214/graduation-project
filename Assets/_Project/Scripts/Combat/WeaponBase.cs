@@ -327,6 +327,14 @@ namespace BrotatoLike.Combat
             if (_hits.Count > 0)
                 BrotatoLike.Core.HitStop.Freeze(anyCrit ? 0.06f : 0.035f, 0.04f);
 
+            // 【12-07】命中音：一次挥砍只播一次。
+            // 不能放在下面的循环里 —— 扫中 4 只怪会同时播 4 层，音量叠成爆音，
+            // 而且 PlayClipAtPoint 每次都要建临时 GameObject，4 次就是 4 倍 GC。
+            // 位置用 origin（攻击起点）而不是第一只怪：群怪时怪的位置会来回跳，声音跟着飘。
+            // 音量 0.5 低于开火音 0.7：同一帧两个音叠加时不至于压过挥砍本身。
+            if (_hits.Count > 0 && data.hitSfx != null)
+                AudioSource.PlayClipAtPoint(data.hitSfx, origin, 0.5f);
+
             for (int i = 0; i < _hits.Count; i++)
             {
                 var target = _hits[i];
