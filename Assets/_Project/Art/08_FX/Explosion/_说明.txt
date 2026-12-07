@@ -1,0 +1,8 @@
+本目录为空。
+
+原因：0x72 包里没有爆炸特效（只有一张 bomb 炸弹图，已放在 08_FX/Misc/）。
+Ninja Adventure 的爆炸/火焰特效在 FX/Elemental 下，按"元素"归类，因此统一收进了
+08_FX/Magic/（22 张，含 Fire / Explosion / Fireball 系列）。
+
+如果想让爆炸独立成组：从 08_FX/Magic/ 里把文件名含 Explosion 或 Fire 的挑过来即可，
+不需要重新下载。

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a9ec9e83ce095f418054199d2f5aa30, type: 3}
+  m_Name: Itm_HunterBadge
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.ItemData
+  id: 19
+  itemName: "\u730E\u624B\u5FBD\u7AE0"
+  rarity: 2
+  layer: 0
+  icon: {fileID: 21300000, guid: 04a92f1906255af4e836721697d8ce09, type: 3}
+  description: "\u5BF9\u6EE1\u8840\u654C\u4EBA\u4F24\u5BB3 +15%"
+  modifiers:
+  - type: 21
+    op: 1
+    value: 1.15
+  maxStack: 2
+  modifiersPerStack: 1

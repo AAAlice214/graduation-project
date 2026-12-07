@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a9ec9e83ce095f418054199d2f5aa30, type: 3}
+  m_Name: Itm_Broadsword
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.ItemData
+  id: 22
+  itemName: "\u9614\u5251"
+  rarity: 2
+  layer: 1
+  icon: {fileID: 21300000, guid: b83cd59f70de9df46857829e2189a753, type: 3}
+  description: "\u6247\u5F62\u89D2\u5EA6 +25\xB0\uFF08\u914D\u51B2\u51FB\u9524 =
+    \u9A91\u58EB\u6210\u578B\u8DEF\u7EBF\uFF09"
+  modifiers:
+  - type: 16
+    op: 0
+    value: 25
+  maxStack: 2
+  modifiersPerStack: 1

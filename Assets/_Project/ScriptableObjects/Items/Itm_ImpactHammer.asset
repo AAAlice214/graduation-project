@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a9ec9e83ce095f418054199d2f5aa30, type: 3}
+  m_Name: Itm_ImpactHammer
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.ItemData
+  id: 8
+  itemName: "\u51B2\u51FB\u9524"
+  rarity: 2
+  layer: 1
+  icon: {fileID: 21300000, guid: ee3e856e7b344a44fb682a5b79556cb8, type: 3}
+  description: "\u51FB\u9000 +30%\uFF08\u63A8\u5F00\u518D\u6253\uFF0C\u9A91\u58EB\u7684\u4FDD\u547D\u4EF6\uFF09"
+  modifiers:
+  - type: 7
+    op: 1
+    value: 1.3
+  maxStack: 2
+  modifiersPerStack: 1

@@ -1,0 +1,103 @@
+09_UI / Fonts —— 字体说明
+================================================================
+最后更新：2026-11-26
+
+
+一、目录内容
+----------------------------------------------------------------
+NormalFont.ttf              英文像素字体（Ninja Adventure，CC0）。只含拉丁字母，
+                            中文会是方块。仅作英文数字备选。
+
+NotoSansSC-Regular.ttf      中文正文，字重 400，30898 字形，10.1 MB
+NotoSansSC-Medium.ttf       中文标题 / HUD，字重 500，30898 字形，10.1 MB
+NotoSansSC-Bold.ttf         中文强调 / 伤害数字，字重 700，30898 字形，10.1 MB
+
+NotoSansSC-OFL.txt          字体授权原文（SIL OFL 1.1）。**必须保留，随包分发。**
+
+实测确认（2026-11-26 用字节级校验过，不是看文件名猜的）：
+  · 三个文件都是**静态字体**（不含 fvar 表），不是可变字体
+  · usWeightClass 分别为 400 / 500 / 700，正确
+  · cmap format 12，测了 134 个本项目会用到的高频字 + 数字 + 标点，**缺失 0 个**
+  · 授权 SIL OFL 1.1：可商用、可嵌入游戏包、可修改，无需署名（建议仍署名）
+
+
+二、三个字重怎么分配
+----------------------------------------------------------------
+Regular 400  道具描述正文、按钮副文案、设置项
+Medium  500  所有 HUD 标题（生命/攻击/波次）、按钮主文案、道具名
+             ★ 像素风游戏里中文小字号笔画会糊，标题一律用 Medium 不要用 Regular
+Bold    700  伤害飘字、暴击提示、"波次 12" 这种大数字标签、结算页强调
+
+如果只想要最省事的方案：**全部用 Medium**，一个 Font Asset 走到底，
+视觉上也比 Regular 清楚。三个字重加起来 30 MB，占包不大，但 Git LFS 会各占一条。
+
+
+三、Unity TMP 导入参数（照着填，别用默认值）
+----------------------------------------------------------------
+选中 .ttf → 右键 Create → TextMeshPro → Font Asset，然后按下表改：
+
+  Atlas Population Mode      Dynamic          ← 绝对不能选 Static
+  Atlas Width  / Height      1024 x 1024
+  Multi Atlas Textures       ✅ 勾选          ← 最容易漏，见第四节
+  Padding                    5                ← 中文小字号抗锯齿需要
+  Render Mode                SDFAA
+  Atlas Render Mode          SDFAA_HINTED（如果下拉里有）
+  Sampling Point Size        90（默认值，别动）
+
+字体文件本身不要放进 Resources 文件夹，TMP 会自己引用；放 Resources 会导致
+整个 10 MB 被打进包且无法卸载。
+
+字号建议（Canvas 按 1920x1080 的 Scale With Screen Size 配）：
+  HUD 数值      32 ~ 40
+  道具名        24
+  道具描述      18
+  按钮          26
+  伤害飘字      28（Bold）
+低于 16 就别写中文了，一定糊。
+
+
+四、四个会静默出错的坑
+----------------------------------------------------------------
+1) 不勾 Multi Atlas Textures
+   中文字形超过一张 1024 图集的容量后，**后面的字直接不显示，控制台不报错**。
+   你会以为是字体缺字，其实只是没勾这个选项。这是 TMP 中文第一大坑。
+
+2) Atlas Population Mode 选了 Static
+   Static 只烘焙你手动点进去的那几十个字。游戏里出现"第 3 波"的"波"没烘焙过，
+   就是方块。中文必须 Dynamic。
+
+3) 改了字号 / Padding 后旧字形不刷新
+   Font Asset 面板右上 → Update Atlas Texture，或者菜单
+   Window → TextMeshPro → Font Asset Creator 里 Clear Dynamic Data。
+   否则新设置对已经生成过的字无效。
+
+4) 用 Font Style 的 Bold 勾选框
+   TMP 的 Bold 需要**同名字体的 Bold 版本 Font Asset** 才会真的变粗。
+   只勾选样式、没有对应 Font Asset 时，表现是不变或发虚。
+   正确做法：做 NotoSansSC-Bold 的 Font Asset，然后在 TMP 组件里换，
+   或者用富文本 <font="NotoSansSC-Bold SDF">。
+
+
+五、为什么没有放思源宋体（NotoSerifCJKsc）
+----------------------------------------------------------------
+用户下载的 09_NotoSerifCJKsc/ 是**宋体**（Serif），65535 字形，单文件 23.4 MB。
+技术上可以用，但没放进本项目：
+
+  · 题材不符。西幻像素地牢的 UI 用宋体会显得像政府公文，和 16x16 像素图冲突
+  · 体积大。7 个宋体字重共 167 MB，全部导入会让工程仓库膨胀
+  · 本项目的 UI 全部是黑体语境（HUD、按钮、道具名）
+
+唯一的潜在用途是写论文时排版正文，但 Word 自带宋体，不需要额外装。
+所以这个目录留在 Downloads 里即可，**不要导入 Unity**。
+
+
+六、授权与论文附录怎么写
+----------------------------------------------------------------
+字体：Noto Sans SC（思源黑体的 Google 命名版，与 Source Han Sans 同一款字体）
+授权：SIL Open Font License 1.1
+来源：https://fonts.google.com/noto/specimen/Noto+Sans+SC
+用途：游戏内全部中文 UI 文本
+处理：未修改字形（仅做 TMP 动态图集烘焙）
+
+论文附录的素材授权表里加一行即可。OFL 允许商用与嵌入，不要求署名，
+但附录写明来源是学术规范，也是答辩时"素材是否合规"这一问的底气。

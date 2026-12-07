@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef384004a9150e84fb4975ad44e98182, type: 3}
+  m_Name: Wpn_Bow
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.WeaponData
+  type: 1
+  weaponName: "\u957F\u5F13"
+  icon: {fileID: 21300000, guid: 18d36be080afd7f46904c1e049c1c6e3, type: 3}
+  projectilePrefab: {fileID: 0}
+  hitShape: 1
+  range: 9
+  coneAngle: 0
+  explosionRadius: 1.8
+  hitCount: 2
+  attackSpeed: 1.5
+  windup: 0
+  damage: 6.2
+  secondaryHitFactor: 0.7
+  knockback: 0
+  projectileSpeed: 14
+  fireSfx: {fileID: 0}
+  hitSfx: {fileID: 0}
+  hitFxPrefab: {fileID: 0}
+  slashFx:
+  - {fileID: 21300000, guid: 0c55988e5e8dd954cb335389039d73a0, type: 3}
+  - {fileID: 21300000, guid: afd60a34386d2da4abeb14e176ef9657, type: 3}
+  - {fileID: 21300000, guid: 74191cd1be61cf041a0bbaee963ea108, type: 3}
+  - {fileID: 21300000, guid: 9d89fc2a1668fb54f9123c52bda459c2, type: 3}
+  slashFxScale: 0.9

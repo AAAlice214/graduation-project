@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a9ec9e83ce095f418054199d2f5aa30, type: 3}
+  m_Name: Itm_ThornMail
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.ItemData
+  id: 18
+  itemName: "\u8346\u68D8\u7532"
+  rarity: 2
+  layer: 0
+  icon: {fileID: 21300000, guid: 5de79e9bb50129049aaf01ce4eea1c18, type: 3}
+  description: "\u88AB\u54AC\u65F6\u53CD\u5F39 3 \u70B9\u4F24\u5BB3"
+  modifiers:
+  - type: 20
+    op: 0
+    value: 3
+  maxStack: 2
+  modifiersPerStack: 1

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77febc40d2a424b4780d3829df40d922, type: 3}
+  m_Name: Wave_04
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.WaveData
+  waveIndex: 4
+  duration: 20
+  spawns:
+  - enemy: {fileID: 11400000, guid: b24dcf7f5f3400b4fb5523939a7cf2f8, type: 2}
+    count: 24
+    spawnInterval: 0.35
+    pattern: 0
+  - enemy: {fileID: 11400000, guid: 21e81bc714b70b043a343aca4c0d9f5e, type: 2}
+    count: 3
+    spawnInterval: 0.35
+    pattern: 1
+  - enemy: {fileID: 11400000, guid: e7e4429c6ee8e534bb605f28dd18f803, type: 2}
+    count: 1
+    spawnInterval: 0.7
+    pattern: 0
+  isBossWave: 0
+  boss: {fileID: 0}

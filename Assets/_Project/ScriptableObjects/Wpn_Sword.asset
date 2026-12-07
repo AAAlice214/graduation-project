@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef384004a9150e84fb4975ad44e98182, type: 3}
+  m_Name: Wpn_Sword
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.WeaponData
+  type: 0
+  weaponName: "\u5927\u5251"
+  icon: {fileID: 21300000, guid: 73e5cbb79bb60f4449fd5a194226e9e7, type: 3}
+  projectilePrefab: {fileID: 0}
+  hitShape: 0
+  range: 2.4
+  coneAngle: 110
+  explosionRadius: 1.8
+  hitCount: 4
+  attackSpeed: 1.3
+  windup: 0.12
+  damage: 7.4
+  secondaryHitFactor: 0.55
+  knockback: 1.2
+  projectileSpeed: 0
+  fireSfx: {fileID: 0}
+  hitSfx: {fileID: 0}
+  hitFxPrefab: {fileID: 0}
+  slashFx:
+  - {fileID: 21300000, guid: 5c5785bafbf06f84d9c9191ff68cf6ab, type: 3}
+  - {fileID: 21300000, guid: 753963e0ea9315a499300c7b13eb3d2a, type: 3}
+  - {fileID: 21300000, guid: e4937ddb5cbc006449191149454966b4, type: 3}
+  - {fileID: 21300000, guid: 2fbf1f5dd4165474ca9ef4e5e2307f64, type: 3}
+  slashFxScale: 0.9

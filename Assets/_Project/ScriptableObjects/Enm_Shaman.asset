@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1aea1182b98e8c40bb0114607b7c9b7, type: 3}
+  m_Name: Enm_Shaman
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.EnemyData
+  displayName: "\u517D\u4EBA\u8428\u6EE1"
+  behavior: 1
+  sprite: {fileID: 21300000, guid: 6cf59867542391e48a529d9a48f0976a, type: 3}
+  animFrames:
+  - {fileID: 21300000, guid: 6cf59867542391e48a529d9a48f0976a, type: 3}
+  - {fileID: 21300000, guid: d554c1df7f5459a48b2ef7b0cc58902c, type: 3}
+  - {fileID: 21300000, guid: 533d3da0c646721449ce5e76d9119251, type: 3}
+  - {fileID: 21300000, guid: 92de435f0f50f0040a46031050de112c, type: 3}
+  animFps: 8
+  isBoss: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  hpFactor: 0.7
+  moveSpeed: 3
+  contactDamage: 6
+  knockbackResistance: 0
+  xpDrop: 2
+  goldDrop: 2
+  soulDrop: 1
+  projectilePrefab: {fileID: 8787416826901157395, guid: 4007e4f226e06df4a8da99b537340d66, type: 3}
+  preferredRange: 6.5
+  retreatRange: 2.8
+  retreatSpeedFactor: 0.8
+  attackCooldown: 3
+  attackWindup: 0.45
+  projectileDamage: 10
+  projectileSpeed: 8
+  splitInto: {fileID: 0}
+  splitCount: 0
+  summons: {fileID: 0}
+  summonCooldown: 8
+  summonCap: 10
+  explodeRange: 1.5
+  fuseTime: 0.45
+  explodeRadius: 2.2
+  explodeDamage: 14
+  spriteScale: 1
+  ignoreSeparation: 0
+  bossPrefabOverride: {fileID: 0}

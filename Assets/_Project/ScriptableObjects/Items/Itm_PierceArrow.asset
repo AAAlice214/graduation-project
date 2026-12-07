@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a9ec9e83ce095f418054199d2f5aa30, type: 3}
+  m_Name: Itm_PierceArrow
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.ItemData
+  id: 23
+  itemName: "\u7A7F\u7532\u7BAD\u5934"
+  rarity: 2
+  layer: 2
+  icon: {fileID: 21300000, guid: e2356e058b7447d418dc7fbc4c1bc74f, type: 3}
+  description: "\u7A7F\u900F +1\uFF08\u591A\u6253\u4E00\u4E2A\u76EE\u6807\uFF09"
+  modifiers:
+  - type: 17
+    op: 0
+    value: 1
+  maxStack: 2
+  modifiersPerStack: 1

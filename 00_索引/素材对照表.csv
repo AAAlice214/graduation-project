@@ -1,0 +1,51 @@
+﻿目录,设计用途,原图尺寸,Unity 导入 / 使用要点,备注
+01_Characters/Knight,骑士（可玩角色）,16x28,PPU16，Pivot 居中,idle×4 / run×4 / hit×1，男女两版
+01_Characters/Ranger,游侠（可玩角色）,16x28,PPU16，Pivot 居中,idle×4 / run×4 / hit×1，男女两版
+01_Characters/Mage,法师（可玩角色）,16x28,PPU16，Pivot 居中,源组名拼作 wizzard（原作者笔误）
+01_Characters/Necromancer,死灵法师（可玩角色）,16x28,PPU16，Pivot 居中,包内自带，无需改色
+02_Enemies/Slime,史莱姆,16x16,PPU16，可缩放1.2~1.4,muddy（泥怪）
+02_Enemies/Imp,蝙蝠（高速飞行）,16x16,PPU16,imp 小恶魔，包内无 bat
+02_Enemies/OrcShaman,弓箭手（唯一远程）,16x16,PPU16,orc_shaman，用暗影箭
+02_Enemies/BomberSlug,自爆虫,16x16,PPU16,slug + tiny_slug，包内无虫
+02_Enemies/Wogol,幽灵,16x16,PPU16,wogol，包内无 ghost
+02_Enemies/EnemyMage,敌方死灵,16x28,PPU16,wizzard_f 女法师，靠颜色和玩家区分
+02_Enemies/HeavyArmor,重甲兵,16x16,PPU16,masked_orc 戴面具兽人
+02_Enemies/SplitSlime,分裂史莱姆,16x16,PPU16,swampy 沼泽怪
+02_Enemies/_备用_Alternates,备用怪物（内容扩充用）,16x16 / 16x28,PPU16,矮人/蜥蜴人/哥布林/僵尸/冰尸/南瓜头/天使/大僵尸/小鬼
+03_Boss/OgreChief,第10波 食人魔首领,32x36,PPU16，运行时放大1.6,ogre
+03_Boss/NecroKing,第20波 死灵王,32x36,PPU16,big_demon
+04_Summons/Skeleton,骷髅召唤物,16x16,PPU16,skelet idle×4 / run×4
+05_Tileset/Floor,地板 / 楼梯 / 地刺,16x16,PPU16，1m一格,8种地板 + 楼梯 + 梯子 + 地刺4帧
+05_Tileset/Wall,墙体 / 柱子 / 旗帜,16x16 与 16x32,PPU16，高层墙Y偏移8,需三层：地板层+墙体层+装饰层
+05_Tileset/Props,木箱 / 门 / 宝箱 / 拉杆,16x16,PPU16,宝箱有空/满/拟态怪三态
+05_Tileset/Atlas,整张图集,混合,切片用,不想逐张摆就用这个
+06_Weapons/Knight,骑士武器 22 把,10x21~24,"PPU16，Pivot(0.5,0.1)",剑/斧/锤/矛/匕首/武士刀
+06_Weapons/Ranger,游侠武器 3 把,10x21,PPU16,两张弓 + 箭矢
+06_Weapons/Mage,法师武器,10x24,PPU16,绿法杖
+06_Weapons/Necromancer,死灵武器,10x24,PPU16,红法杖
+07_Items,道具图标（0x72）,16x16,PPU16,药水8色 + 金币 + 骷髅头，共13张
+07_Items/NinjaIcons,道具图标（Ninja）,多为16x16,PPU16,142张，Action/Food/Potion/Scroll/Tool/Treasure 分类
+08_FX/Slash,斩击刀光,横向条带,Sprite Mode = Multiple 切帧,剑士扇形攻击用
+08_FX/Magic,魔法阵 / 火花 / 元素,横向条带,Sprite Mode = Multiple 切帧,法师 AoE、死灵召唤用
+08_FX/Projectile,弹道,横向条带,Sprite Mode = Multiple 切帧,游侠箭矢、法杖弹
+08_FX/Particle,粒子贴图,小图,给 ParticleSystem,烟、火星、光点
+08_FX/Misc,爆炸 / 烟雾 / 炸弹,混合,切帧,0x72 的 bomb 也在这
+09_UI/Hearts,心形血条,16x16,PPU16 或 Canvas,满/半/空 三张，直接做血条
+09_UI/Buttons,按钮,16x16,PPU16 或 Canvas,红蓝各2态
+09_UI/NinjaUI,对话框/选项框/技能图标/木框主题,多种,Canvas + 九宫格 Border,357张
+09_UI/Fonts,英文字体,ttf,TMP Font Asset,NormalFont.ttf，不含中文
+10_SFX/Shoot,武器开火,wav,2D，pitch抖动±6%,Fireball/Magic/Whoosh/Sword2
+10_SFX/Hit,命中,wav,2D，并发上限2,Hit1-7 / Impact / Slash1-3
+10_SFX/Hurt,玩家受伤,wav,2D，比基准高3dB,Hit8/9、Strange
+10_SFX/Death,敌人死亡,wav,2D，并发上限3,Bubble/Bubble2/Explosion5/6
+10_SFX/Explosion,爆炸 / AoE,wav,2D,Explosion1-4、Fire1-3
+10_SFX/Pickup,拾取,wav,2D，压低10dB,Coin1-3、Gold1/2、Bonus
+10_SFX/UI,界面,wav,2D，并发上限1,Accept/Cancel/Menu/Move
+10_SFX/Wave,波次开始,wav,2D,Alert1-6（注意不是海浪声）
+10_SFX/Skill,技能 / 升级,wav,2D,Magic3-5、Spirit、Heal、PowerUp
+11_BGM/Dungeon,地牢循环,ogg,循环播放，-14dB,Dungeon/Cave/Crypt/Ruins/DarkCastle
+11_BGM/Boss,Boss 战,ogg,循环播放,Fight×2 / Final Area / Tension
+11_BGM/Calm,商店 / 结算,ogg,循环播放,Peaceful/Calm Village/Chill/Village
+11_BGM/Jingles,升级 / 死亡 / 通关短句,wav,单次播放,LevelUp×3、GameOver×4、Success×4、Secret×4
+11_BGM/Ambient,环境音,wav,可选,海浪/远浪/暴风雨，与地牢题材不符，可不用
+12_Reference,预览图 / 原始LICENSE / README,多种,不要导入Unity,协议溯源依据

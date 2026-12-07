@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef384004a9150e84fb4975ad44e98182, type: 3}
+  m_Name: Wpn_Staff
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.WeaponData
+  type: 2
+  weaponName: "\u6CD5\u6756"
+  icon: {fileID: 21300000, guid: b136425c46201c54082eabacedb81a99, type: 3}
+  projectilePrefab: {fileID: 2256407884332737817, guid: 9d7df4e656690854589eb8ecb4388c5e, type: 3}
+  hitShape: 3
+  range: 6
+  coneAngle: 0
+  explosionRadius: 1.8
+  hitCount: 8
+  attackSpeed: 0.7
+  windup: 0.3
+  damage: 9
+  secondaryHitFactor: 0.5
+  knockback: 1
+  projectileSpeed: 8
+  fireSfx: {fileID: 0}
+  hitSfx: {fileID: 0}
+  hitFxPrefab: {fileID: 0}
+  slashFx:
+  - {fileID: 21300000, guid: 3bbbbf4f83d5b9442901527e81b8e5d2, type: 3}
+  - {fileID: 21300000, guid: 7e4b428dbaafb074d8e711d1855d429c, type: 3}
+  - {fileID: 21300000, guid: 47bd8c72e7f0d2e488881f66aeab2a1a, type: 3}
+  - {fileID: 21300000, guid: 260f01f7452ee7f4887c8dbc22f8c074, type: 3}
+  slashFxScale: 1.8

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1aea1182b98e8c40bb0114607b7c9b7, type: 3}
+  m_Name: Enm_Orc
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.EnemyData
+  displayName: "\u517D\u4EBA"
+  behavior: 0
+  sprite: {fileID: 21300000, guid: 4d77b3228aebada4a8d1a0e24d1e6cb7, type: 3}
+  animFrames:
+  - {fileID: 21300000, guid: def9d581e6663c540b7555a58afd0a15, type: 3}
+  - {fileID: 21300000, guid: bac855397d19b134ba78c1282fff2088, type: 3}
+  - {fileID: 21300000, guid: ac84cd1df8e302649b90f6728a1cfc4c, type: 3}
+  - {fileID: 21300000, guid: 98808dccef2caf54794e15851cdc1b73, type: 3}
+  animFps: 8
+  isBoss: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  hpFactor: 1.8
+  moveSpeed: 2.6
+  contactDamage: 12
+  knockbackResistance: 0.3
+  xpDrop: 3
+  goldDrop: 2
+  soulDrop: 1
+  projectilePrefab: {fileID: 0}
+  preferredRange: 6.5
+  retreatRange: 2.8
+  retreatSpeedFactor: 0.8
+  attackCooldown: 3
+  attackWindup: 0.45
+  projectileDamage: 10
+  projectileSpeed: 8
+  splitInto: {fileID: 0}
+  splitCount: 0
+  summons: {fileID: 0}
+  summonCooldown: 8
+  summonCap: 10
+  explodeRange: 1.5
+  fuseTime: 0.45
+  explodeRadius: 2.2
+  explodeDamage: 14
+  spriteScale: 1
+  ignoreSeparation: 0
+  bossPrefabOverride: {fileID: 0}

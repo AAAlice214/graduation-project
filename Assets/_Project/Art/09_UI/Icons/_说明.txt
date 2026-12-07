@@ -1,0 +1,11 @@
+本目录为空。
+
+图标同样在 09_UI/NinjaUI/ 下：
+  NinjaUI/Skill Icon/Spell/            法术技能图标（法师、死灵法师用）
+  NinjaUI/Skill Icon/Items & Weapon/   物品与武器图标（骑士、游侠用）
+  NinjaUI/Skill Icon/Job & Action/     动作图标
+
+道具图标另有专门目录：07_Items/NinjaIcons/（142 张，多为 16x16，和 0x72 同尺寸）。
+0x72 自带的药水与金币图标在 07_Items/ 根部（13 张）。
+
+血条直接用 09_UI/Hearts/（满/半/空三张心）。

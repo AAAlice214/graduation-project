@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1aea1182b98e8c40bb0114607b7c9b7, type: 3}
+  m_Name: Enm_TinyZombie
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.EnemyData
+  displayName: "\u5C0F\u50F5\u5C38"
+  behavior: 0
+  sprite: {fileID: 21300000, guid: c3da7b981451a8b41b217ab19d167b48, type: 3}
+  animFrames:
+  - {fileID: 21300000, guid: e9639e39adae55b49b40a4d5db9dd67e, type: 3}
+  - {fileID: 21300000, guid: 8453ad99d8d8200458f03cd3033c661b, type: 3}
+  - {fileID: 21300000, guid: 4b4d176367996704689f185575ace7d8, type: 3}
+  - {fileID: 21300000, guid: 5c316de5c7e48924588f961d609296a9, type: 3}
+  animFps: 8
+  isBoss: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  hpFactor: 0.35
+  moveSpeed: 3.8
+  contactDamage: 5
+  knockbackResistance: 0
+  xpDrop: 1
+  goldDrop: 0
+  soulDrop: 1
+  projectilePrefab: {fileID: 0}
+  preferredRange: 6.5
+  retreatRange: 2.8
+  retreatSpeedFactor: 0.8
+  attackCooldown: 3
+  attackWindup: 0.45
+  projectileDamage: 10
+  projectileSpeed: 8
+  splitInto: {fileID: 0}
+  splitCount: 0
+  summons: {fileID: 0}
+  summonCooldown: 8
+  summonCap: 10
+  explodeRange: 1.5
+  fuseTime: 0.45
+  explodeRadius: 2.2
+  explodeDamage: 14
+  spriteScale: 0.8
+  ignoreSeparation: 0
+  bossPrefabOverride: {fileID: 0}

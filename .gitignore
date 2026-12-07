@@ -1,0 +1,102 @@
+# ============================================================================
+# Unity 工程 .gitignore
+# 本工程实测体积：Library 3.17 GB / _原始包 198 MB / Assets 71.9 MB
+# 目标：仓库只保留源码 + 数据资产 + 素材，排除一切可再生成内容
+# ============================================================================
+
+# ---------- Unity 自动生成（可完全重建，绝不入库）----------
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Asset Store 导入的临时目录
+[Aa]ssets/AssetStoreTools*
+[Aa]ssets/Plugins/Editor/JetBrains*
+
+# Addressables 构建产物
+/[Aa]ssets/[Aa]sset[Bb]undles/
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# ---------- 构建产物 ----------
+*.apk
+*.aab
+*.unitypackage
+*.app
+*.exe
+*.ipa
+ExportedObj/
+crashlytics-build.properties
+sysinfo.txt
+
+# ---------- IDE / 编辑器 ----------
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.opendb
+*.VC.db
+*.sln.DotSettings.user
+
+.vs/
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+*.tmp
+*.swp
+*.swn
+*.bak
+*.orig
+*.rej
+
+# ---------- 系统文件 ----------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ---------- Unity 生成的伴生 .meta（这几类不该提交）----------
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# ---------- 本项目特有 ----------
+# 198 MB 原始素材归档（已解包进 Assets/_Project/Art）
+_原始包/
+
+# Unity 崩溃后的自动恢复场景（垃圾数据，不该进仓库）
+# 注意用 _Recovery* 而不是 _Recovery/：目录本身的 .meta 也要一起排除
+Assets/_Recovery*
+[_Rr]ecovery*
+
+# Unity 编辑器日志
+editor.log
+Editor.log
+*.log
+
+# Python 切片脚本的缓存
+__pycache__/
+*.pyc
+
+# ============================================================================
+# 注意：不要忽略 *.meta ！
+# Unity 靠 .meta 里的 GUID 维持资源引用，缺了会导致"引用全部丢失"。
+# 唯一例外是上面那三个 Unity 自动生成的伴生 .meta。
+# ============================================================================

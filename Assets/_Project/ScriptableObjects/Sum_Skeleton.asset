@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56e18902e44574543ae38987ced2a74c, type: 3}
+  m_Name: Sum_Skeleton
+  m_EditorClassIdentifier: Assembly-CSharp::BrotatoLike.Data.SummonData
+  displayName: "\u9AB7\u9AC5"
+  sprite: {fileID: 21300000, guid: 10548110b5fbab84ab8f3f887586a750, type: 3}
+  hp: 20
+  damage: 3
+  attackSpeed: 0.5
+  moveSpeed: 4
+  attackRange: 1.5
+  lifetime: 12
+  maxCount: 3
+  damageGrowthPerWave: 1.06
+  attackSpeedGrowthPerWave: 1.03
+  maxDamageMultiplier: 8
+  deathExplosionDamage: 4
+  deathExplosionRadius: 1.5

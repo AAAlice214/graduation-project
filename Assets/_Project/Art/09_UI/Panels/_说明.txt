@@ -1,0 +1,10 @@
+本目录为空。
+
+UI 面板没有单独拆出来，全部在 09_UI/NinjaUI/ 下，按原包结构分好了：
+  NinjaUI/Dialog/     对话框、选项框、Yes/No 按钮
+  NinjaUI/Theme/      木质主题边框（推荐做主 UI 风格）
+  NinjaUI/Emote/      表情气泡
+  NinjaUI/Receptacle/ 卡槽（做三选一道具卡用）
+  NinjaUI/Input/      键鼠/手柄按键提示图标
+
+导入 Unity 后在 Sprite Editor 里设九宫格 Border，用 Image 的 Sliced 模式拉伸，不要直接放大。
