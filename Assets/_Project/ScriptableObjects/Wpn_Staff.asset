@@ -37,15 +37,18 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 260f01f7452ee7f4887c8dbc22f8c074, type: 3}
   slashFxScale: 1.8
   fireSfx2: {fileID: 8300000, guid: fce4fb858d4517747bc9e66d67d539a4, type: 3}
-  fireSfx2Volume: 0.35
+  fireSfx2Volume: 0.28
   fireSfx2Delay: 0.02
-  fireSfxVolume: 0.36
-  firePitch: 1
+  fireSfxVolume: 0.3
+  firePitch: 0.9
   hitSfxVolume: 0.45
   hitPitch: 1
   explodeSfx: {fileID: 8300000, guid: a97a8a4fe9e1f714b9193ac490768406, type: 3}
   explodeSfx2: {fileID: 8300000, guid: b620c82a2f8cf854284538908e09cc34, type: 3}
-  explodeSfxVolume: 0.6
-  explodeSfx2Volume: 0.45
+  explodeSfxVolume: 0.5
+  explodeSfx2Volume: 0.4
   explodeSfx2Delay: 0.04
-  explodePitch: 1
+  explodePitch: 0.95
+  fireLowPass: 3800
+  hitLowPass: 0
+  explodeLowPass: 4200

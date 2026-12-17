@@ -61,14 +61,18 @@ namespace BrotatoLike.Data
         [Tooltip("第二层音量（相对主层）")] [Range(0f, 1f)] public float fireSfx2Volume = 0.6f;
         [Tooltip("第二层延迟，秒。弓约 0.02（弦先响），法师约 0.02")] public float fireSfx2Delay = 0.02f;
         [Range(0f, 1f)] public float fireSfxVolume = 0.65f;
-        [Tooltip("出手音音高。< 1 更沉/更厚，> 1 更短促。大剑 0.92、死灵 1.1")]
+        [Tooltip("出手音音高。< 1 更沉/更厚，> 1 更短促。大剑 0.92、死灵 0.78")]
         public float firePitch = 1f;
+        [Tooltip("出手音低通截止（Hz，0=关）。压 4~6kHz 的毛刺（\"刺耳\"），例：法师/死灵火焰 2600~3800")]
+        public float fireLowPass = 0f;
 
         [Header("音效：命中")]
         [Tooltip("命中音（近战 / 直线穿透 / 单体投射物）")] public AudioClip hitSfx;
         [Range(0f, 1f)] public float hitSfxVolume = 0.45f;
         [Tooltip("命中音音高。大剑 0.95（更厚，压低刺耳高频）")]
         public float hitPitch = 1f;
+        [Tooltip("命中音低通截止（Hz，0=关）")]
+        public float hitLowPass = 0f;
 
         [Header("音效：爆炸（仅投射物落点用）")]
         [Tooltip("投射物落点爆炸主声。为空则沿用 hitSfx（单体弹，例如死灵）")]
@@ -80,6 +84,8 @@ namespace BrotatoLike.Data
         [Tooltip("尾音延迟，秒。50ms 让主声先砸下去，尾音再铺开")]
         public float explodeSfx2Delay = 0.05f;
         public float explodePitch = 1f;
+        [Tooltip("落点爆炸低通截止（Hz，0=关）。例：法师爆炸 4200 去掉毛刺只留\"轰\"")]
+        public float explodeLowPass = 0f;
 
         [Header("特效")]
         public GameObject hitFxPrefab;

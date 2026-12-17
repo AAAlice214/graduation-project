@@ -90,7 +90,11 @@ namespace BrotatoLike.Data
         public bool ignoreSeparation = false;
 
         [Header("音效")]
-        [Tooltip("死亡音（可选）。此前敌人死亡完全静音——这是「打死怪没反馈」的根因")]
+        [Tooltip("受击音（非致死伤害时播，每种怪配不同的素材+音高）。致死那一下不播它，改播 deathSfx")]
+        public AudioClip hurtSfx;
+        [Tooltip("受击音音高（1=原调）。用来让同素材的怪也拉开音色：史莱姆 0.95 / 重甲 0.62 / 蝙蝠 1.3")]
+        public float hurtPitch = 1f;
+        [Tooltip("死亡音（致死那一下播；与受击音互斥）")]
         public AudioClip deathSfx;
 
         [Header("Boss 专用")]

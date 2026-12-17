@@ -50,4 +50,6 @@ MonoBehaviour:
   spriteScale: 1
   ignoreSeparation: 0
   bossPrefabOverride: {fileID: 0}
-  deathSfx: {fileID: 8300000, guid: 029dce64a9fba2e45bad94b0fef9047c, type: 3}
+  deathSfx: {fileID: 8300000, guid: 171411583a244e4c86933dbad2e6a045, type: 3}
+  hurtSfx: {fileID: 8300000, guid: b419e4657edeeb14caf0d1dd29b237fc, type: 3}
+  hurtPitch: 0.95

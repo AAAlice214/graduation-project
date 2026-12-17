@@ -39,7 +39,7 @@ MonoBehaviour:
   fireSfx2: {fileID: 0}
   fireSfx2Volume: 0.55
   fireSfx2Delay: 0.02
-  fireSfxVolume: 0.32
+  fireSfxVolume: 0.26
   firePitch: 0.78
   hitSfxVolume: 0.4
   hitPitch: 1
@@ -49,3 +49,6 @@ MonoBehaviour:
   explodeSfx2Volume: 0.55
   explodeSfx2Delay: 0.04
   explodePitch: 1
+  fireLowPass: 2600
+  hitLowPass: 0
+  explodeLowPass: 0

@@ -700,6 +700,16 @@ namespace BrotatoLike.Enemy
                 _punch = 0.10f;
                 SpawnHitFx(origin, crit);
 
+                // 【12-17 第三版】受击音：只在**没打死**时播；致死那一下走 Die() 的死亡音，
+                // 两个音互斥（不会"受击音+死亡音"一齐响）。
+                // 每种怪的 hurtSfx 不同 + hurtPitch 拉开音色；音量 0.28（Boss 0.34）压得比玩家
+                // 出手/命中更低 —— 否则打怪时自己的刀声会被怪叫声盖掉（用户上一轮的原话）。
+                // 并发 4 层 + 最小间隔 40ms：一群怪同帧挨打不糊成爆音。
+                if (data != null && data.hurtSfx != null)
+                    Sfx.Play(data.hurtSfx, transform.position,
+                        data.isBoss ? 0.34f : 0.28f, data.hurtPitch,
+                        0.06f, 0.04f, 80, 4);
+
                 if (crit && CameraFollow.Instance != null)
                     CameraFollow.Instance.Shake(0.06f, 0.10f);   // 暴击轻震，普通命中不震（太吵）
             }
@@ -777,11 +787,14 @@ namespace BrotatoLike.Enemy
             //   · pitch 抖动 ±8%：同一帧打死 5 只不会像同一个喇叭连放 5 次
             //   · 最小间隔 30ms + 同时最多 5 层：群怪同帧死亡不叠成爆音（留 5 层保证"听得见"）
             //   · 音源位置 = 怪物位置；2D 池不衰减，所以远处也能听到（保证"从来不缺"）
+            // 音量 0.62→0.34（Boss 0.95→0.80）：上一版玩家反馈"挥砍击杀时攻击音被死亡音盖住"——
+            // 死亡音是 2D 不衰减，0.62 × Bubble2(RMS 2474) ≈ 1534，比大剑出手（0.30×3248≈974）
+            // 还响一档，同帧触发必然盖住。现在死亡音压到 0.34（≈841），攻击音在上、死亡音垫底。
             if (data != null && data.deathSfx != null)
                 Sfx.Play(data.deathSfx, transform.position,
-                    data.isBoss ? 0.95f : 0.62f,
+                    data.isBoss ? 0.80f : 0.34f,
                     data.isBoss ? 0.85f : 1f,
-                    0.08f, 0.03f, 96, 5);
+                    0.08f, 0.03f, 96, 4);
 
             // 自爆死亡（_exploded）不给经济奖励：金币/经验/总击杀数都跳过。
             // 理由见 ExplodeSelf 的注释 —— 引雷必须比打死它亏，否则惩罚贴身变成奖励贴身。

@@ -199,22 +199,29 @@ namespace BrotatoLike.EditorTools
             bow.hitSfx = LoadClip(ART + "10_SFX/Hit/Impact.wav");
             bow.hitSfxVolume = 0.42f;
 
+            // 12-17 第三版：用户反馈"法师发射/爆炸、死灵发射都有点刺耳"。
+            // 刺耳来自 4~6kHz 毛刺 → 不换错素材，改用 Sfx 的低通（fireLowPass / explodeLowPass）
+            // 把高频削掉、并降一档音量与音高；体感仍是"火/轰"，但不再刮耳。
             staff.fireSfx = LoadClip(ART + "10_SFX/Explosion/Fire3.wav");
-            staff.firePitch = 1.0f;
-            staff.fireSfxVolume = 0.36f;
+            staff.firePitch = 0.90f;
+            staff.fireSfxVolume = 0.30f;
+            staff.fireLowPass = 3800f;
             staff.fireSfx2 = LoadClip(ART + "10_SFX/Shoot/Whoosh2.wav");
             staff.fireSfx2Delay = 0.02f;
-            staff.fireSfx2Volume = 0.35f;
+            staff.fireSfx2Volume = 0.28f;
             staff.explodeSfx = LoadClip(ART + "10_SFX/Explosion/Explosion3.wav");
-            staff.explodeSfxVolume = 0.60f;
+            staff.explodePitch = 0.95f;
+            staff.explodeSfxVolume = 0.50f;
+            staff.explodeLowPass = 4200f;
             staff.explodeSfx2 = LoadClip(ART + "10_SFX/Explosion/Fire2.wav");
             staff.explodeSfx2Delay = 0.04f;
-            staff.explodeSfx2Volume = 0.45f;
+            staff.explodeSfx2Volume = 0.40f;
             staff.hitSfx = null;          // 爆炸型不用通用 hitSfx（ExplodeAt 按 explodeSfx 分路）
 
             necro.fireSfx = LoadClip(ART + "10_SFX/Explosion/Fire3.wav");
             necro.firePitch = 0.78f;      // 低 4 个半音 = 暗火球；同素材不同音高，仍与法师区分
-            necro.fireSfxVolume = 0.32f;
+            necro.fireSfxVolume = 0.26f;
+            necro.fireLowPass = 2600f;    // 再低一档低通：暗、闷、短促，不跟法师抢
             necro.fireSfx2 = null;
             necro.hitSfx = LoadClip(ART + "10_SFX/Hit/Hit6.wav");
             necro.hitSfxVolume = 0.40f;
@@ -682,9 +689,36 @@ namespace BrotatoLike.EditorTools
             Save(necroKing, $"{DATA_DIR}/Enm_NecroKing.asset");
 
             // 索引约定（CreateWaves / BuildAll 都按这个下标取）：
-            // 0 slime / 1 bat / 2 orc / 3 necroKing(BossW20) / 4 shaman / 5 slimeSmall /
-            // 6 splitter / 7 bomber / 8 ghost / 9 enemyNecro / 10 heavy / 11 tinyZombie / 12 ogreChief(BossW10)
+            // 【12-17 第三版】受击音每只怪都不同（素材 + 音高），死亡音允许共用/覆盖。
+            // slime 三兄弟统一用合成的新死亡音 Death/SlimePop（湿软"啵噜"，原 Bubble2 不像史莱姆）。
+            // 13 行集中一处 —— 要查"谁是什么声音"只看这里；也是简历/答辩的"音频表"。
+            SetEnemyAudio(slime,      "Hit/Hit5.wav",    0.95f, "Death/SlimePop.wav");
+            SetEnemyAudio(bat,        "Hit/Hit7.wav",    1.30f);   // 尖、快
+            SetEnemyAudio(orc,        "Hit/Impact3.wav", 0.90f);   // 闷重
+            SetEnemyAudio(shaman,     "Hit/Hit3.wav",    1.10f);
+            SetEnemyAudio(slimeSmall, "Hit/Hit1.wav",    1.30f, "Death/SlimePop.wav");
+            SetEnemyAudio(splitter,   "Hit/Hit2.wav",    1.00f, "Death/SlimePop.wav");
+            SetEnemyAudio(bomber,     "Hit/Impact2.wav", 1.15f);   // 壳感
+            SetEnemyAudio(ghost,      "Hit/Hit6.wav",    0.85f);   // 空、虚
+            SetEnemyAudio(enemyNecro, "Hit/Impact.wav",  0.80f);
+            SetEnemyAudio(heavy,      "Hit/Impact3.wav", 0.62f);   // 铁甲低闷（同素材与兽人靠音高区分）
+            SetEnemyAudio(tinyZombie, "Hurt/Hit9.wav",   1.15f);
+            SetEnemyAudio(ogreChief,  "Hit/Hit2.wav",    0.68f);   // 大块头，低 5 个半音
+            SetEnemyAudio(necroKing,  "Hurt/Hit8.wav",   0.75f);   // 低沉
+
             return new[] { slime, bat, orc, necroKing, shaman, slimeSmall, splitter, bomber, ghost, enemyNecro, heavy, tinyZombie, ogreChief };
+        }
+
+        /// <summary>
+        /// 敌人受击音（必须每只不同）+ 可选死亡音覆盖。MakeEnemy 已经保存过一次，这里改完再存。
+        /// </summary>
+        static void SetEnemyAudio(EnemyData e, string hurtFile, float hurtPitch, string deathFile = null)
+        {
+            e.hurtSfx = LoadClip(ART + "10_SFX/" + hurtFile);
+            e.hurtPitch = hurtPitch;
+            if (!string.IsNullOrEmpty(deathFile))
+                e.deathSfx = LoadClip(ART + "10_SFX/" + deathFile);
+            Save(e, $"{DATA_DIR}/{e.name}.asset");
         }
 
         static EnemyData MakeEnemy(string file, string name, EnemyBehavior behavior,

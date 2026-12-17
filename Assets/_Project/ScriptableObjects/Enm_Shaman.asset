@@ -51,3 +51,5 @@ MonoBehaviour:
   ignoreSeparation: 0
   bossPrefabOverride: {fileID: 0}
   deathSfx: {fileID: 8300000, guid: 029dce64a9fba2e45bad94b0fef9047c, type: 3}
+  hurtSfx: {fileID: 8300000, guid: 873f6462f6ee7844cb337678d0c9e0d9, type: 3}
+  hurtPitch: 1.1

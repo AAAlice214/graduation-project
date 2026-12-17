@@ -49,3 +49,6 @@ MonoBehaviour:
   explodeSfx2Volume: 0.55
   explodeSfx2Delay: 0.04
   explodePitch: 1
+  fireLowPass: 0
+  hitLowPass: 0
+  explodeLowPass: 0

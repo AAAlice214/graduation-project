@@ -137,6 +137,9 @@ namespace BrotatoLike.EditorTools
                 if (e.hpFactor <= 0f) _errors.Add($"{e.displayName}: hpFactor={e.hpFactor}");
                 if (e.sprite == null) _errors.Add($"{e.displayName}: sprite 为空（会看不见）");
                 if (e.deathSfx == null) _warns.Add($"{e.displayName}: deathSfx 为空（死亡静音，重跑菜单 2）");
+                if (e.hurtSfx == null) _warns.Add($"{e.displayName}: hurtSfx 为空（受击静音，重跑菜单 2）");
+                if (e.hurtPitch < 0.3f || e.hurtPitch > 2.5f)
+                    _warns.Add($"{e.displayName}: hurtPitch={e.hurtPitch}（超出 0.3~2.5，受击音会变形）");
 
                 // 远程单位的专属参数：漏一个就是"这只怪站着不动/不开火"，但游戏不会报错
                 if (e.behavior == EnemyBehavior.Ranged)

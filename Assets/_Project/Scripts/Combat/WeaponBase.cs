@@ -289,15 +289,15 @@ namespace BrotatoLike.Combat
             if (data.explodeSfx != null)
             {
                 Sfx.Play(data.explodeSfx, center, data.explodeSfxVolume, data.explodePitch,
-                    0.04f, 0.05f, 48, 2);
+                    0.04f, 0.05f, 48, 2, data.explodeLowPass);
                 if (data.explodeSfx2 != null)
                     Sfx.PlayDelayed(data.explodeSfx2, center, data.explodeSfx2Delay,
-                        data.explodeSfx2Volume, 1f, 0.03f, 0.04f, 80, 2);
+                        data.explodeSfx2Volume, 1f, 0.03f, 0.04f, 80, 2, data.explodeLowPass);
             }
             else if (_hits.Count > 0 && data.hitSfx != null)
             {
                 Sfx.Play(data.hitSfx, center, data.hitSfxVolume, data.hitPitch,
-                    0.06f, 0.04f, 64, 3);
+                    0.06f, 0.04f, 64, 3, data.hitLowPass);
             }
 
             ApplyDamageList(center, secondaryAfterFirst: true, playHitSfx: false);   // 命中音已由上面按"爆炸/单体"分路播完
@@ -363,7 +363,7 @@ namespace BrotatoLike.Combat
             // playHitSfx=false 只由 ExplodeAt 传入（它已经按爆炸/单体分路播过音了）。
             if (playHitSfx && _hits.Count > 0 && data.hitSfx != null)
                 Sfx.Play(data.hitSfx, origin, data.hitSfxVolume, data.hitPitch,
-                    0.06f, 0.04f, 64, 3);
+                    0.06f, 0.04f, 64, 3, data.hitLowPass);
 
             for (int i = 0; i < _hits.Count; i++)
             {
@@ -418,12 +418,12 @@ namespace BrotatoLike.Combat
             //   死灵 = Magic4（暗魔法，pitch 1.1，短促、干）单层
             if (data.fireSfx != null)
                 Sfx.Play(data.fireSfx, transform.position, data.fireSfxVolume, data.firePitch,
-                    0.05f, 0.02f, 96);
+                    0.05f, 0.02f, 96, 0, data.fireLowPass);
 
             if (data.fireSfx2 != null)
                 Sfx.PlayDelayed(data.fireSfx2, transform.position,
                     data.fireSfx2Delay, data.fireSfx2Volume, data.firePitch,
-                    0.05f, 0.02f, 112);
+                    0.05f, 0.02f, 112, 0, data.fireLowPass);
         }
 
         // 可视化射程，方便原型期调参
