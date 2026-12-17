@@ -37,9 +37,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 9d89fc2a1668fb54f9123c52bda459c2, type: 3}
   slashFxScale: 0.9
   fireSfx2: {fileID: 8300000, guid: fce4fb858d4517747bc9e66d67d539a4, type: 3}
-  fireSfx2Volume: 0.55
+  fireSfx2Volume: 0.20
   fireSfx2Delay: 0.02
-  fireSfxVolume: 0.9
+  fireSfxVolume: 0.65
   firePitch: 1
   hitSfxVolume: 0.42
   hitPitch: 1

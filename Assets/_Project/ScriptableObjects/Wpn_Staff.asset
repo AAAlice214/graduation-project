@@ -27,7 +27,7 @@ MonoBehaviour:
   secondaryHitFactor: 0.5
   knockback: 1
   projectileSpeed: 8
-  fireSfx: {fileID: 8300000, guid: 820ccb318a9e69e4cb0cdcbb6f38aa85, type: 3}
+  fireSfx: {fileID: 8300000, guid: 82482ac0f3f5e37f6d24116faf21cc8f, type: 3}
   hitSfx: {fileID: 0}
   hitFxPrefab: {fileID: 0}
   slashFx:
@@ -36,19 +36,19 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 47bd8c72e7f0d2e488881f66aeab2a1a, type: 3}
   - {fileID: 21300000, guid: 260f01f7452ee7f4887c8dbc22f8c074, type: 3}
   slashFxScale: 1.8
-  fireSfx2: {fileID: 8300000, guid: fce4fb858d4517747bc9e66d67d539a4, type: 3}
-  fireSfx2Volume: 0.28
+  fireSfx2: {fileID: 0}
+  fireSfx2Volume: 0
   fireSfx2Delay: 0.02
-  fireSfxVolume: 0.3
-  firePitch: 0.9
+  fireSfxVolume: 0.42
+  firePitch: 1
   hitSfxVolume: 0.45
   hitPitch: 1
-  explodeSfx: {fileID: 8300000, guid: a97a8a4fe9e1f714b9193ac490768406, type: 3}
-  explodeSfx2: {fileID: 8300000, guid: b620c82a2f8cf854284538908e09cc34, type: 3}
-  explodeSfxVolume: 0.5
-  explodeSfx2Volume: 0.4
-  explodeSfx2Delay: 0.04
-  explodePitch: 0.95
-  fireLowPass: 3800
+  explodeSfx: {fileID: 8300000, guid: 6272890fa28367dabfa06d01e1a35ca5, type: 3}
+  explodeSfx2: {fileID: 8300000, guid: 1ee7126afd851dc0fcdbbc53ac3ec0f3, type: 3}
+  explodeSfxVolume: 0.42
+  explodeSfx2Volume: 0.30
+  explodeSfx2Delay: 0.05
+  explodePitch: 1
+  fireLowPass: 0
   hitLowPass: 0
-  explodeLowPass: 4200
+  explodeLowPass: 0

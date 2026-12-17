@@ -169,21 +169,29 @@ namespace BrotatoLike.EditorTools
             // 每次改动前先用 docs/audio_analysis.py 实测候选素材的质心 / 低频占比 / 起音，再决定，
             // 结果记在 docs/07_角色音效方案.md。
             //
-            // 大剑（12-17 第二版：用户反馈"声音太大"→ 降两档）：
-            //   · 出手 Sword2（0.21s，7183Hz 是挥砍本身）pitch 0.92，vol 0.55→0.30
-            //   · 命中 Hit1（4246Hz，低频 28%，中段起能量 = "噗"的肉体感）pitch 0.95，vol 0.38→0.20
+            // 大剑：
+            //   · 出手 Sword2（0.21s，7183Hz 是挥砍本身）pitch 0.92，vol 0.30
+            //   · 命中 Hit1（4246Hz，低频 28%，中段起能量 = "噗"的肉体感）pitch 0.95，vol 0.20
             //     （Hit/Slash 6709Hz / 过零 20289 的金属刮擦已弃用）
-            // 长弓：
-            //   · 出手 = Launch（弦响，主）+ 延迟 20ms 的 Whoosh2（箭风）
-            // 法杖（12-17 第二版：用户要"像火焰燃烧的火球"，不要施法破空）：
-            //   · 出手 = Fire3（0.65s 持续火焰喷发，RMS 5825 是素材库里最像"火球带火飞出去"的）
-            //     + 延迟 20ms 的 Whoosh2（速度感）
-            //     原 Magic1 是法术破空感、不是火；原 Fireball 是爆燃，像已经炸了 —— 都不是"火球发射"
-            //   · 落点 = Explosion3（0.33s，RMS 7940，瞬时冲击最像"轰"）+ 延迟 40ms 的 Fire2
-            //     （1.25s、低频 60%、慢起音 = 火球炸开后的低频扩散尾音）
-            // 死灵（12-17 第二版：用户要"往火球那边靠"，但仍是暗系单体）：
-            //   · 出手 = 同一个 Fire3，pitch 0.78（低约 4 个半音）+ 音量 0.32 → 低沉、更闷的暗火球，
-            //     不加 Whoosh2、不加爆炸尾音；命中仍 Hit6（骨裂），与法师的"明亮+大爆炸"分开
+            // 长弓【12-17 第四版：用户反馈"游侠发射音盖住了怪物死亡音"】：
+            //   旧：Launch 0.90（有效 0.90×391=352）+ Whoosh2 0.55（0.55×1428=785）→ 合成 ≈1137，
+            //       而普通死亡音 0.34×Bubble2(2474)=841，且 Whoosh2 是 0.44s 持续中频噪声
+            //       （0.5-1.5k 占 52%），在时间上整段盖住 0.43s 的 Bubble2 → 必然听不到死亡音。
+            //   今：Launch 0.65（254）+ Whoosh2 0.20（286）→ 合成 ≈382，降到死亡音 841 的 45%，
+            //       弓弦瞬态仍清楚，箭风退为点缀。
+            // 法杖【12-17 第四版：用户反馈"还是刺耳 + 沉闷不够清脆"】：
+            //   实测 Fire3 有 91% 能量在 500Hz 以下（0-150Hz 60.8%，1.5k 以上不到 3%），
+            //   Explosion3 是 RMS 7940 的全频轰鸣 × 0.5 = 3970（死亡音 4.7 倍），Fire2 尾音 76.5% 在 150Hz 以下。
+            //   这类素材任何低通都救不回"清脆"——改用 docs/audio_synth.py 专门合成的 3 个新素材：
+            //   · 出手 = MageFireCast（0.42s，0.5-3k 占 61%：火焰带通扫频 + 噼啪 + 少量体感）vol 0.42
+            //   · 爆炸 = MageFireBoom（0.55s，RMS 5000，0-500Hz 32% 保留"轰"但不糊，1.5k 以上 21% 给清脆 crack）
+            //            vol 0.42（有效 ≈2100，旧版 3970 的近一半）+ 延迟 50ms MageFireTail
+            //            （0.70s 空气/余烬尾，几乎无低频）vol 0.30
+            //   · 去掉 fireLowPass / explodeLowPass（低通是上一版"闷"的来源），素材本身已按频段平衡
+            // 死灵【12-17 第四版：用户反馈"还是刺耳沉闷，不够清脆"】：
+            //   · 出手 = NecroCast（0.26s 专用合音：中频空洞扫频 + 短瞬态 + 极轻低频；0.5-1.5k 占 33.5%，
+            //     无低频轰鸣、无爆炸尾音，比法师短 0.16s、暗约一个八度，但起音快 = 清脆）vol 0.42
+            //   · 命中仍 Hit6（骨裂），explodeSfx 留空 = 单体，无范围尾音
             sword.fireSfx = LoadClip(ART + "10_SFX/Shoot/Sword2.wav");
             sword.firePitch = 0.92f;
             sword.fireSfxVolume = 0.30f;
@@ -192,36 +200,32 @@ namespace BrotatoLike.EditorTools
             sword.hitSfxVolume = 0.20f;
 
             bow.fireSfx = LoadClip(ART + "10_SFX/Shoot/Launch.wav");
-            bow.fireSfxVolume = 0.9f;
+            bow.fireSfxVolume = 0.65f;
             bow.fireSfx2 = LoadClip(ART + "10_SFX/Shoot/Whoosh2.wav");
             bow.fireSfx2Delay = 0.02f;
-            bow.fireSfx2Volume = 0.55f;
+            bow.fireSfx2Volume = 0.20f;
             bow.hitSfx = LoadClip(ART + "10_SFX/Hit/Impact.wav");
             bow.hitSfxVolume = 0.42f;
 
-            // 12-17 第三版：用户反馈"法师发射/爆炸、死灵发射都有点刺耳"。
-            // 刺耳来自 4~6kHz 毛刺 → 不换错素材，改用 Sfx 的低通（fireLowPass / explodeLowPass）
-            // 把高频削掉、并降一档音量与音高；体感仍是"火/轰"，但不再刮耳。
-            staff.fireSfx = LoadClip(ART + "10_SFX/Explosion/Fire3.wav");
-            staff.firePitch = 0.90f;
-            staff.fireSfxVolume = 0.30f;
-            staff.fireLowPass = 3800f;
-            staff.fireSfx2 = LoadClip(ART + "10_SFX/Shoot/Whoosh2.wav");
-            staff.fireSfx2Delay = 0.02f;
-            staff.fireSfx2Volume = 0.28f;
-            staff.explodeSfx = LoadClip(ART + "10_SFX/Explosion/Explosion3.wav");
-            staff.explodePitch = 0.95f;
-            staff.explodeSfxVolume = 0.50f;
-            staff.explodeLowPass = 4200f;
-            staff.explodeSfx2 = LoadClip(ART + "10_SFX/Explosion/Fire2.wav");
-            staff.explodeSfx2Delay = 0.04f;
-            staff.explodeSfx2Volume = 0.40f;
+            staff.fireSfx = LoadClip(ART + "10_SFX/Skill/MageFireCast.wav");
+            staff.firePitch = 1.0f;
+            staff.fireSfxVolume = 0.42f;
+            staff.fireLowPass = 0f;
+            staff.fireSfx2 = null;        // 新素材本身已是复合音（火焰+噼啪），不再叠 Whoosh2
+            staff.fireSfx2Volume = 0f;
+            staff.explodeSfx = LoadClip(ART + "10_SFX/Skill/MageFireBoom.wav");
+            staff.explodePitch = 1.0f;
+            staff.explodeSfxVolume = 0.42f;
+            staff.explodeLowPass = 0f;
+            staff.explodeSfx2 = LoadClip(ART + "10_SFX/Skill/MageFireTail.wav");
+            staff.explodeSfx2Delay = 0.05f;
+            staff.explodeSfx2Volume = 0.30f;
             staff.hitSfx = null;          // 爆炸型不用通用 hitSfx（ExplodeAt 按 explodeSfx 分路）
 
-            necro.fireSfx = LoadClip(ART + "10_SFX/Explosion/Fire3.wav");
-            necro.firePitch = 0.78f;      // 低 4 个半音 = 暗火球；同素材不同音高，仍与法师区分
-            necro.fireSfxVolume = 0.26f;
-            necro.fireLowPass = 2600f;    // 再低一档低通：暗、闷、短促，不跟法师抢
+            necro.fireSfx = LoadClip(ART + "10_SFX/Skill/NecroCast.wav");
+            necro.firePitch = 1.0f;       // 素材本身已暗（中频空洞扫频），不需要再压 pitch
+            necro.fireSfxVolume = 0.42f;
+            necro.fireLowPass = 0f;
             necro.fireSfx2 = null;
             necro.hitSfx = LoadClip(ART + "10_SFX/Hit/Hit6.wav");
             necro.hitSfxVolume = 0.40f;
