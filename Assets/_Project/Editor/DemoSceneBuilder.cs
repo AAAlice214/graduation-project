@@ -169,29 +169,27 @@ namespace BrotatoLike.EditorTools
             // 每次改动前先用 docs/audio_analysis.py 实测候选素材的质心 / 低频占比 / 起音，再决定，
             // 结果记在 docs/07_角色音效方案.md。
             //
-            // 大剑：
-            //   · 出手 Sword2（0.21s，7183Hz 是挥砍本身）pitch 0.92 —— 降一点压掉刺耳亮感
-            //   · 命中 Hit1（4246Hz，低频 28%，中段起能量 = "噗"的肉体感）
-            //     替换原来的 Hit/Slash（6709Hz、高频 63%、过零率 20289 = 金属划痕）——
-            //     这就是"挥砍到多个敌人时非常刺耳"的主因（它听起来像刮玻璃，不是砍肉）
+            // 大剑（12-17 第二版：用户反馈"声音太大"→ 降两档）：
+            //   · 出手 Sword2（0.21s，7183Hz 是挥砍本身）pitch 0.92，vol 0.55→0.30
+            //   · 命中 Hit1（4246Hz，低频 28%，中段起能量 = "噗"的肉体感）pitch 0.95，vol 0.38→0.20
+            //     （Hit/Slash 6709Hz / 过零 20289 的金属刮擦已弃用）
             // 长弓：
             //   · 出手 = Launch（弦响，主）+ 延迟 20ms 的 Whoosh2（箭风）
-            //     原来只有 Whoosh 单层 —— 纯气流，听起来像"吹风"不像"射箭"
-            // 法杖：
-            //   · 出手 = Magic1（施法破空，主）+ 延迟 20ms 的 Explosion/Fire（火焰推进的"呼"）
-            //     原来用 Shoot/Fireball（0.34s、RMS 3801 持续爆燃）—— 听感就是爆炸，
-            //     玩家分不清"扔出去了"还是"已经炸了"
-            //   · 落点 = Explosion2（爆炸主声）+ 延迟 50ms 的 Fire2（低频 60%、慢起音 0.4s = 扩散尾音）
-            // 死灵：
-            //   · 出手 = Magic4（质心 1508Hz、低/高频都极低 = 暗、干、空腔）pitch 1.1 更短促
-            //     原来用 Magic2（2935Hz）—— 不符合"阴冷死灵"角色设定
-            //   · 命中 = Hit6（3426Hz，低频 6%，干涩）= 骨裂；explodeSfx 留空 → 无范围爆炸尾音
+            // 法杖（12-17 第二版：用户要"像火焰燃烧的火球"，不要施法破空）：
+            //   · 出手 = Fire3（0.65s 持续火焰喷发，RMS 5825 是素材库里最像"火球带火飞出去"的）
+            //     + 延迟 20ms 的 Whoosh2（速度感）
+            //     原 Magic1 是法术破空感、不是火；原 Fireball 是爆燃，像已经炸了 —— 都不是"火球发射"
+            //   · 落点 = Explosion3（0.33s，RMS 7940，瞬时冲击最像"轰"）+ 延迟 40ms 的 Fire2
+            //     （1.25s、低频 60%、慢起音 = 火球炸开后的低频扩散尾音）
+            // 死灵（12-17 第二版：用户要"往火球那边靠"，但仍是暗系单体）：
+            //   · 出手 = 同一个 Fire3，pitch 0.78（低约 4 个半音）+ 音量 0.32 → 低沉、更闷的暗火球，
+            //     不加 Whoosh2、不加爆炸尾音；命中仍 Hit6（骨裂），与法师的"明亮+大爆炸"分开
             sword.fireSfx = LoadClip(ART + "10_SFX/Shoot/Sword2.wav");
             sword.firePitch = 0.92f;
-            sword.fireSfxVolume = 0.55f;
+            sword.fireSfxVolume = 0.30f;
             sword.hitSfx = LoadClip(ART + "10_SFX/Hit/Hit1.wav");
             sword.hitPitch = 0.95f;
-            sword.hitSfxVolume = 0.38f;
+            sword.hitSfxVolume = 0.20f;
 
             bow.fireSfx = LoadClip(ART + "10_SFX/Shoot/Launch.wav");
             bow.fireSfxVolume = 0.9f;
@@ -201,24 +199,25 @@ namespace BrotatoLike.EditorTools
             bow.hitSfx = LoadClip(ART + "10_SFX/Hit/Impact.wav");
             bow.hitSfxVolume = 0.42f;
 
-            staff.fireSfx = LoadClip(ART + "10_SFX/Shoot/Magic1.wav");
-            staff.fireSfxVolume = 0.65f;
-            staff.fireSfx2 = LoadClip(ART + "10_SFX/Explosion/Fire.wav");
+            staff.fireSfx = LoadClip(ART + "10_SFX/Explosion/Fire3.wav");
+            staff.firePitch = 1.0f;
+            staff.fireSfxVolume = 0.36f;
+            staff.fireSfx2 = LoadClip(ART + "10_SFX/Shoot/Whoosh2.wav");
             staff.fireSfx2Delay = 0.02f;
             staff.fireSfx2Volume = 0.35f;
-            staff.explodeSfx = LoadClip(ART + "10_SFX/Explosion/Explosion2.wav");
-            staff.explodeSfxVolume = 0.78f;
+            staff.explodeSfx = LoadClip(ART + "10_SFX/Explosion/Explosion3.wav");
+            staff.explodeSfxVolume = 0.60f;
             staff.explodeSfx2 = LoadClip(ART + "10_SFX/Explosion/Fire2.wav");
-            staff.explodeSfx2Delay = 0.05f;
-            staff.explodeSfx2Volume = 0.55f;
-            staff.hitSfx = null;          // 爆炸型不再用通用 hitSfx（ExplodeAt 按 explodeSfx 分路）
+            staff.explodeSfx2Delay = 0.04f;
+            staff.explodeSfx2Volume = 0.45f;
+            staff.hitSfx = null;          // 爆炸型不用通用 hitSfx（ExplodeAt 按 explodeSfx 分路）
 
-            necro.fireSfx = LoadClip(ART + "10_SFX/Skill/Magic4.wav");
-            necro.firePitch = 1.1f;
-            necro.fireSfxVolume = 0.55f;
+            necro.fireSfx = LoadClip(ART + "10_SFX/Explosion/Fire3.wav");
+            necro.firePitch = 0.78f;      // 低 4 个半音 = 暗火球；同素材不同音高，仍与法师区分
+            necro.fireSfxVolume = 0.32f;
             necro.fireSfx2 = null;
             necro.hitSfx = LoadClip(ART + "10_SFX/Hit/Hit6.wav");
-            necro.hitSfxVolume = 0.45f;
+            necro.hitSfxVolume = 0.40f;
             necro.explodeSfx = null;      // 留空 = 单体弹命中走 hitSfx，不会出现范围爆炸尾音
             necro.explodeSfx2 = null;
 

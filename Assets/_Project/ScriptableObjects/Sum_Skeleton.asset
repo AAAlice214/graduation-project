@@ -26,3 +26,6 @@ MonoBehaviour:
   maxDamageMultiplier: 8
   deathExplosionDamage: 4
   deathExplosionRadius: 1.5
+  summonSfx: {fileID: 8300000, guid: 5e2f4fee7786e0943a90b100cb15ccd9, type: 3}
+  summonBoneSfx: {fileID: 8300000, guid: 1a9c09179ffddb54bb6a8a0c3238a79e, type: 3}
+  dismissSfx: {fileID: 8300000, guid: 1a9c09179ffddb54bb6a8a0c3238a79e, type: 3}

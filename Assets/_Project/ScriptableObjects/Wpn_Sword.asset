@@ -28,7 +28,7 @@ MonoBehaviour:
   knockback: 1.2
   projectileSpeed: 0
   fireSfx: {fileID: 8300000, guid: c99840eccfb76ae4c85185cd9aec96ac, type: 3}
-  hitSfx: {fileID: 8300000, guid: 49e16748e1532bf449f2acbcdc1f3520, type: 3}
+  hitSfx: {fileID: 8300000, guid: d313ffc2e8a4ae445b2f2371792c6df8, type: 3}
   hitFxPrefab: {fileID: 0}
   slashFx:
   - {fileID: 21300000, guid: 5c5785bafbf06f84d9c9191ff68cf6ab, type: 3}
@@ -36,3 +36,16 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e4937ddb5cbc006449191149454966b4, type: 3}
   - {fileID: 21300000, guid: 2fbf1f5dd4165474ca9ef4e5e2307f64, type: 3}
   slashFxScale: 0.9
+  fireSfx2: {fileID: 0}
+  fireSfx2Volume: 0.55
+  fireSfx2Delay: 0.02
+  fireSfxVolume: 0.3
+  firePitch: 0.92
+  hitSfxVolume: 0.2
+  hitPitch: 0.95
+  explodeSfx: {fileID: 0}
+  explodeSfx2: {fileID: 0}
+  explodeSfxVolume: 0.75
+  explodeSfx2Volume: 0.55
+  explodeSfx2Delay: 0.04
+  explodePitch: 1

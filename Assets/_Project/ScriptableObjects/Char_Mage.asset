@@ -34,3 +34,5 @@ MonoBehaviour:
     value: 1.1
   startingWeapon: {fileID: 11400000, guid: 662825fbda0d17e42a675eed6e9ef24d, type: 2}
   startingSummon: {fileID: 0}
+  hurtSfx: {fileID: 8300000, guid: e6fe72e545c926344a032b21aa9db7fa, type: 3}
+  deathSfx: {fileID: 8300000, guid: 91413a5f3cb11224e83c433a5d3adc76, type: 3}
