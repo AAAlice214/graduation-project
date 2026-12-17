@@ -31,5 +31,5 @@ MonoBehaviour:
   passiveModifiers: []
   startingWeapon: {fileID: 11400000, guid: 72cfca277b2f6074596f61c212562bdd, type: 2}
   startingSummon: {fileID: 11400000, guid: 047f2aa1d31d64a438a8064c422d65a5, type: 2}
-  hurtSfx: {fileID: 8300000, guid: f53c0d628a4717f4e8c928511ca364d6, type: 3}
+  hurtSfx: {fileID: 8300000, guid: e6fe72e545c926344a032b21aa9db7fa, type: 3}
   deathSfx: {fileID: 8300000, guid: 91413a5f3cb11224e83c433a5d3adc76, type: 3}

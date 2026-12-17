@@ -299,12 +299,13 @@ namespace BrotatoLike.EditorTools
             // 留空并在描述里说明，好过写一个永远不生效的假 Modifier。
 
             // 【12-17】受击 / 死亡音（此前四个角色一个都没有）。
-            // 轻甲（游侠/死灵）用更尖更快的 Hit9，重甲/施法（骑士/法师）用更厚的 Hit8；
-            // 死亡按体型：骑士/游侠 Bubble2（短促），法师/死灵 Bubble（更暗更长）。
+            // 受击音【第五版】：用户要求四个角色统一成骑士那一个 → 全部 Hurt/Hit8（厚实的一声，不尖）。
+            // 之前轻甲用 Hit9（更尖），但听感上四个角色受击不一致反而削弱"我是同一个玩家"的识别，
+            // 所以统一 Hit8。死亡仍按体型：骑士/游侠 Bubble2（短促），法师/死灵 Bubble（更暗更长）。
             SetCharVoice(knight, "Hurt/Hit8.wav", "Death/Bubble2.wav");
-            SetCharVoice(ranger, "Hurt/Hit9.wav", "Death/Bubble2.wav");
+            SetCharVoice(ranger, "Hurt/Hit8.wav", "Death/Bubble2.wav");
             SetCharVoice(mage, "Hurt/Hit8.wav", "Death/Bubble.wav");
-            SetCharVoice(necro, "Hurt/Hit9.wav", "Death/Bubble.wav");
+            SetCharVoice(necro, "Hurt/Hit8.wav", "Death/Bubble.wav");
 
             return new[] { knight, ranger, mage, necro };
         }
