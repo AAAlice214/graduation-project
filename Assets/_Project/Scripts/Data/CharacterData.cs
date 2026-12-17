@@ -40,5 +40,11 @@ namespace BrotatoLike.Data
         public WeaponData startingWeapon;
         [Tooltip("死灵法师填召唤物；其余角色留空")]
         public SummonData startingSummon;
+
+        [Header("音效（12-17 补：受击 / 死亡此前完全没有）")]
+        [Tooltip("受击音（PlayerController.TakeContactDamage 每次真正掉血播一次）")]
+        public AudioClip hurtSfx;
+        [Tooltip("死亡音（PlayerController.OnDie）")]
+        public AudioClip deathSfx;
     }
 }

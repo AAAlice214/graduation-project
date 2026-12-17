@@ -14,6 +14,7 @@
 // 拿手当原点会形成"手追鼠标"的自反馈，鼠标靠近角色时会左右抽搐。
 using System.Collections.Generic;
 using UnityEngine;
+using BrotatoLike.Core;
 using BrotatoLike.Data;
 
 namespace BrotatoLike.Combat
@@ -278,7 +279,28 @@ namespace BrotatoLike.Combat
         {
             float r = Mathf.Max(0.2f, CurrentExplosionRadius);
             HitQuery.Circle(center, r, FinalHitCount, _hits);
-            ApplyDamageList(center, secondaryAfterFirst: true);   // 中心 100%、其余按 secondaryHitFactor
+
+            // 【12-17】投射物落点音：
+            //   有 explodeSfx 的（法师）= 爆炸主声 + 延迟尾音（听感"范围大"）；
+            //   没有的（死灵单体弹）= 走 hitSfx（骨裂/暗影命中，干、短、无扩散尾音）。
+            // 爆炸声无条件播（打空也在空中炸，玩家能听到"火球到点了"）；
+            // 命中声只在真打到东西时播，否则死灵弹飞满射程落地会凭空"咬"一声。
+            // 注意 _hits 必须在 ApplyDamageList 之前读：那个方法末尾会 _hits.Clear()。
+            if (data.explodeSfx != null)
+            {
+                Sfx.Play(data.explodeSfx, center, data.explodeSfxVolume, data.explodePitch,
+                    0.04f, 0.05f, 48, 2);
+                if (data.explodeSfx2 != null)
+                    Sfx.PlayDelayed(data.explodeSfx2, center, data.explodeSfx2Delay,
+                        data.explodeSfx2Volume, 1f, 0.03f, 0.04f, 80, 2);
+            }
+            else if (_hits.Count > 0 && data.hitSfx != null)
+            {
+                Sfx.Play(data.hitSfx, center, data.hitSfxVolume, data.hitPitch,
+                    0.06f, 0.04f, 64, 3);
+            }
+
+            ApplyDamageList(center, secondaryAfterFirst: true, playHitSfx: false);   // 命中音已由上面按"爆炸/单体"分路播完
 
             if (data.slashFx != null && data.slashFx.Length > 0)
                 SpriteFx.Play(data.slashFx, center, r * 2f, 0.22f,
@@ -298,7 +320,7 @@ namespace BrotatoLike.Combat
             SlashEffect.Spawn(origin, dir, data.slashFx, data.slashFxScale, dist);
         }
 
-        void ApplyDamageList(Vector2 origin, bool secondaryAfterFirst)
+        void ApplyDamageList(Vector2 origin, bool secondaryAfterFirst, bool playHitSfx = true)
         {
             float dmgMult = ownerStats.GetFinal(StatType.Damage);
             float critChance = ownerStats.GetFinal(StatType.CritChance);
@@ -331,9 +353,17 @@ namespace BrotatoLike.Combat
             // 不能放在下面的循环里 —— 扫中 4 只怪会同时播 4 层，音量叠成爆音，
             // 而且 PlayClipAtPoint 每次都要建临时 GameObject，4 次就是 4 倍 GC。
             // 位置用 origin（攻击起点）而不是第一只怪：群怪时怪的位置会来回跳，声音跟着飘。
-            // 音量 0.5 低于开火音 0.7：同一帧两个音叠加时不至于压过挥砍本身。
-            if (_hits.Count > 0 && data.hitSfx != null)
-                AudioSource.PlayClipAtPoint(data.hitSfx, origin, 0.5f);
+            //
+            // 【12-17】改走 Sfx 池：
+            //   ① 换掉 Hit/Slash（实测质心 6709Hz、高频 63%、过零率 20289 —— 金属划痕，
+            //      "打多个敌人刺耳"的主因），各武器的 hitSfx 现在是低中频的肉体/骨/撞击音；
+            //   ② pitch 抖动 ±6%：连续挥砍不再像复读机；
+            //   ③ 同 clip 最小间隔 40ms + 同时最多 3 层：多武器/特效同帧触发时不会叠成爆音。
+            //   ④ 音量/音高从 WeaponData 读（大剑 hitPitch 0.95 再压一点亮感）。
+            // playHitSfx=false 只由 ExplodeAt 传入（它已经按爆炸/单体分路播过音了）。
+            if (playHitSfx && _hits.Count > 0 && data.hitSfx != null)
+                Sfx.Play(data.hitSfx, origin, data.hitSfxVolume, data.hitPitch,
+                    0.06f, 0.04f, 64, 3);
 
             for (int i = 0; i < _hits.Count; i++)
             {
@@ -379,10 +409,21 @@ namespace BrotatoLike.Combat
 
         void PlayFireSfx()
         {
-            // TODO(M2)：走 AudioSource 对象池 + pitch 抖动 ±6%（设计总纲 §5.3）
-            // 暂用 PlayClipAtPoint 占位，M4 优化章节会把它换成池并做 GC A/B 实验。
+            // 【12-17】出手音：主层 + 可选第二层（错开 20~30ms 叠播，形成复合音）。
+            // 走 Sfx 池而不是 PlayClipAtPoint：带 pitch 抖动、同 clip 最小间隔、池化不建临时对象。
+            // 数据里配置的"两层"举例：
+            //   大剑 = Sword2 单层（pitch 0.92 压亮）
+            //   长弓 = Launch（弦响，主）+ Whoosh2（箭风，延迟 0.02）
+            //   法杖 = Magic1（施法破空，主）+ Explosion/Fire（火焰推进，延迟 0.02）
+            //   死灵 = Magic4（暗魔法，pitch 1.1，短促、干）单层
             if (data.fireSfx != null)
-                AudioSource.PlayClipAtPoint(data.fireSfx, transform.position, 0.7f);
+                Sfx.Play(data.fireSfx, transform.position, data.fireSfxVolume, data.firePitch,
+                    0.05f, 0.02f, 96);
+
+            if (data.fireSfx2 != null)
+                Sfx.PlayDelayed(data.fireSfx2, transform.position,
+                    data.fireSfx2Delay, data.fireSfx2Volume, data.firePitch,
+                    0.05f, 0.02f, 112);
         }
 
         // 可视化射程，方便原型期调参

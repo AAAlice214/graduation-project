@@ -91,6 +91,9 @@ namespace BrotatoLike.EditorTools
                 if (c.moveSpeed <= 0.1f) _errors.Add($"{c.displayName}: moveSpeed={c.moveSpeed}");
                 if (c.startingWeapon == null) _errors.Add($"{c.displayName}: startingWeapon 为空");
                 if (c.portrait == null) _warns.Add($"{c.displayName}: portrait 为空（不影响运行）");
+                // 【12-17】受击/死亡音（漏了就是角色挨打/阵亡静音，不报错但体验像 bug）
+                if (c.hurtSfx == null) _warns.Add($"{c.displayName}: hurtSfx 为空（受击静音，重跑菜单 2）");
+                if (c.deathSfx == null) _warns.Add($"{c.displayName}: deathSfx 为空（死亡静音，重跑菜单 2）");
             }
 
             // 4 武器
@@ -103,6 +106,19 @@ namespace BrotatoLike.EditorTools
                 if (w.range <= 0f) _errors.Add($"{w.weaponName}: range={w.range}");
                 if (w.hitCount < 1) _errors.Add($"{w.weaponName}: hitCount={w.hitCount}");
                 if (w.icon == null) _warns.Add($"{w.weaponName}: icon 为空");
+
+                // 【12-17】音效接线：任何一项为空都是"某个动作静音"，不报错但听着像 bug。
+                // 投射物武器必须有落点音：explodeSfx（范围爆炸）或 hitSfx（单体命中）二选一。
+                if (w.fireSfx == null) _warns.Add($"{w.weaponName}: fireSfx 为空（出手静音，重跑菜单 2）");
+                if (w.hitSfx == null && w.explodeSfx == null)
+                    _warns.Add($"{w.weaponName}: hitSfx 与 explodeSfx 都为空（命中静音）");
+                if (w.hitShape == HitShape.Projectile && w.type == WeaponType.Staff && w.explodeSfx == null)
+                    _warns.Add($"{w.weaponName}: 法师是范围爆炸但 explodeSfx 为空（爆炸会错播 hitSfx）");
+                if (w.hitShape == HitShape.Projectile && w.type == WeaponType.NecroStaff && w.explodeSfx != null)
+                    _warns.Add($"{w.weaponName}: 死灵是单体弹，explodeSfx 不应有值（会放出范围爆炸尾音）");
+                if (w.fireSfx != null && w.fireSfx2 != null && w.fireSfx2 == w.fireSfx)
+                    _warns.Add($"{w.weaponName}: fireSfx2 与 fireSfx 是同一个文件（两层完全同响 = 只加音量不加质感）");
+
                 if (w.slashFx == null) _warns.Add($"{w.weaponName}: slashFx 为空（没有刀光）");
                 else
                 {
@@ -120,6 +136,7 @@ namespace BrotatoLike.EditorTools
                 if (e == null) { _errors.Add($"缺少 {name}.asset"); continue; }
                 if (e.hpFactor <= 0f) _errors.Add($"{e.displayName}: hpFactor={e.hpFactor}");
                 if (e.sprite == null) _errors.Add($"{e.displayName}: sprite 为空（会看不见）");
+                if (e.deathSfx == null) _warns.Add($"{e.displayName}: deathSfx 为空（死亡静音，重跑菜单 2）");
 
                 // 远程单位的专属参数：漏一个就是"这只怪站着不动/不开火"，但游戏不会报错
                 if (e.behavior == EnemyBehavior.Ranged)
@@ -366,6 +383,8 @@ namespace BrotatoLike.EditorTools
             {
                 if (data.maxCount < 1) _errors.Add("Sum_Skeleton.maxCount < 1（永远召不出东西）");
                 if (data.damage <= 0f) _errors.Add("Sum_Skeleton.damage=0（骷髅咬了不掉血）");
+                if (data.summonSfx == null) _warns.Add("Sum_Skeleton.summonSfx 为空（召唤静音，重跑菜单 2）");
+                if (data.dismissSfx == null) _warns.Add("Sum_Skeleton.dismissSfx 为空（骷髅消散静音）");
                 if (data.lifetime < 2f) _warns.Add($"Sum_Skeleton.lifetime={data.lifetime}s（太短，召唤完立刻消失）");
                 if (data.attackRange < 0.3f) _warns.Add("Sum_Skeleton.attackRange 过小（骷髅贴不上就永远打不到）");
 

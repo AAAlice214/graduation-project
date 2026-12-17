@@ -89,6 +89,10 @@ namespace BrotatoLike.Data
         [Tooltip("不参与互相推开也不包抄（幽灵用：穿怪直取玩家）")]
         public bool ignoreSeparation = false;
 
+        [Header("音效")]
+        [Tooltip("死亡音（可选）。此前敌人死亡完全静音——这是「打死怪没反馈」的根因")]
+        public AudioClip deathSfx;
+
         [Header("Boss 专用")]
         [Tooltip("Boss 的 prefab 覆盖（带 BossController 的那一份）。为空则用 WaveManager.bossPrefab")]
         public GameObject bossPrefabOverride;

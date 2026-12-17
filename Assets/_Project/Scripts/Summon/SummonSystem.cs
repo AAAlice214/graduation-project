@@ -100,6 +100,14 @@ namespace BrotatoLike.Summon
 
             sc.Init(data, transform);
 
+            // 【12-17】召唤音：此前召唤完全静音，玩家不知道骷髅什么时候出来了。
+            // 两层叠播：Spirit（幽魂上升，主层）+ 延迟 20ms 的 Bounce3（骨节拼合，骨响层）。
+            // 每次召唤都播（不节流）：兑换 3 个灵魂才响一次，频率本来就不高，这是最重要的正反馈。
+            if (data.summonSfx != null)
+                Sfx.Play(data.summonSfx, pos, 0.55f, 1f, 0.05f, 0.1f, 64, 2);
+            if (data.summonBoneSfx != null)
+                Sfx.PlayDelayed(data.summonBoneSfx, pos, 0.02f, 0.5f, 1f, 0.08f, 0.08f, 80, 2);
+
             // 出生特效：一缕绿烟，让"我多了一个帮手"这件事可见
             var lib = BrotatoLike.Combat.FxLibrary.I;
             if (lib != null && lib.deathSmoke != null)

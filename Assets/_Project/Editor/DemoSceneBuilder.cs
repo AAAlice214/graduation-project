@@ -165,19 +165,62 @@ namespace BrotatoLike.EditorTools
                 fxPrefix: FX_CUT, fxScale: 0.7f, projectile: deathOrb);
             necro.explosionRadius = 0.6f;   // 单体武器：爆炸半径很小，只是"命中有个爆点"
 
-            // 【12-07】音效引用：通路早在 WeaponBase.cs:377 就有（AudioSource.PlayClipAtPoint），
-            // 但 4 把武器的 fireSfx/hitSfx 一直是 {fileID: 0} —— 有代码没素材，
-            // 这就是"顿帧/击退/震屏都有，唯独没声音"的全部原因。
-            // 按武器质感分别配，不用同一个音效：剑=挥砍、弓=破风、法杖=火球、死灵=暗影。
-            // 放在这里而不是每把武器创建后各写两行 —— 8 个音效集中一处，改起来看得清。
+            // 【12-17 音效重做】按"动作 = 复合声"重新配，全部走 Sfx 池（Core/Sfx.cs）。
+            // 每次改动前先用 docs/audio_analysis.py 实测候选素材的质心 / 低频占比 / 起音，再决定，
+            // 结果记在 docs/07_角色音效方案.md。
+            //
+            // 大剑：
+            //   · 出手 Sword2（0.21s，7183Hz 是挥砍本身）pitch 0.92 —— 降一点压掉刺耳亮感
+            //   · 命中 Hit1（4246Hz，低频 28%，中段起能量 = "噗"的肉体感）
+            //     替换原来的 Hit/Slash（6709Hz、高频 63%、过零率 20289 = 金属划痕）——
+            //     这就是"挥砍到多个敌人时非常刺耳"的主因（它听起来像刮玻璃，不是砍肉）
+            // 长弓：
+            //   · 出手 = Launch（弦响，主）+ 延迟 20ms 的 Whoosh2（箭风）
+            //     原来只有 Whoosh 单层 —— 纯气流，听起来像"吹风"不像"射箭"
+            // 法杖：
+            //   · 出手 = Magic1（施法破空，主）+ 延迟 20ms 的 Explosion/Fire（火焰推进的"呼"）
+            //     原来用 Shoot/Fireball（0.34s、RMS 3801 持续爆燃）—— 听感就是爆炸，
+            //     玩家分不清"扔出去了"还是"已经炸了"
+            //   · 落点 = Explosion2（爆炸主声）+ 延迟 50ms 的 Fire2（低频 60%、慢起音 0.4s = 扩散尾音）
+            // 死灵：
+            //   · 出手 = Magic4（质心 1508Hz、低/高频都极低 = 暗、干、空腔）pitch 1.1 更短促
+            //     原来用 Magic2（2935Hz）—— 不符合"阴冷死灵"角色设定
+            //   · 命中 = Hit6（3426Hz，低频 6%，干涩）= 骨裂；explodeSfx 留空 → 无范围爆炸尾音
             sword.fireSfx = LoadClip(ART + "10_SFX/Shoot/Sword2.wav");
-            sword.hitSfx = LoadClip(ART + "10_SFX/Hit/Slash.wav");
-            bow.fireSfx = LoadClip(ART + "10_SFX/Shoot/Whoosh.wav");
+            sword.firePitch = 0.92f;
+            sword.fireSfxVolume = 0.55f;
+            sword.hitSfx = LoadClip(ART + "10_SFX/Hit/Hit1.wav");
+            sword.hitPitch = 0.95f;
+            sword.hitSfxVolume = 0.38f;
+
+            bow.fireSfx = LoadClip(ART + "10_SFX/Shoot/Launch.wav");
+            bow.fireSfxVolume = 0.9f;
+            bow.fireSfx2 = LoadClip(ART + "10_SFX/Shoot/Whoosh2.wav");
+            bow.fireSfx2Delay = 0.02f;
+            bow.fireSfx2Volume = 0.55f;
             bow.hitSfx = LoadClip(ART + "10_SFX/Hit/Impact.wav");
-            staff.fireSfx = LoadClip(ART + "10_SFX/Shoot/Fireball.wav");
-            staff.hitSfx = LoadClip(ART + "10_SFX/Hit/Hit3.wav");
-            necro.fireSfx = LoadClip(ART + "10_SFX/Shoot/Magic2.wav");
+            bow.hitSfxVolume = 0.42f;
+
+            staff.fireSfx = LoadClip(ART + "10_SFX/Shoot/Magic1.wav");
+            staff.fireSfxVolume = 0.65f;
+            staff.fireSfx2 = LoadClip(ART + "10_SFX/Explosion/Fire.wav");
+            staff.fireSfx2Delay = 0.02f;
+            staff.fireSfx2Volume = 0.35f;
+            staff.explodeSfx = LoadClip(ART + "10_SFX/Explosion/Explosion2.wav");
+            staff.explodeSfxVolume = 0.78f;
+            staff.explodeSfx2 = LoadClip(ART + "10_SFX/Explosion/Fire2.wav");
+            staff.explodeSfx2Delay = 0.05f;
+            staff.explodeSfx2Volume = 0.55f;
+            staff.hitSfx = null;          // 爆炸型不再用通用 hitSfx（ExplodeAt 按 explodeSfx 分路）
+
+            necro.fireSfx = LoadClip(ART + "10_SFX/Skill/Magic4.wav");
+            necro.firePitch = 1.1f;
+            necro.fireSfxVolume = 0.55f;
+            necro.fireSfx2 = null;
             necro.hitSfx = LoadClip(ART + "10_SFX/Hit/Hit6.wav");
+            necro.hitSfxVolume = 0.45f;
+            necro.explodeSfx = null;      // 留空 = 单体弹命中走 hitSfx，不会出现范围爆炸尾音
+            necro.explodeSfx2 = null;
 
             return new[] { sword, bow, staff, necro };
         }
@@ -245,7 +288,23 @@ namespace BrotatoLike.EditorTools
             // 死灵被动依赖召唤物存活数，StatBlock 是静态全量重算，表达不了"随场上数量变化"。
             // 留空并在描述里说明，好过写一个永远不生效的假 Modifier。
 
+            // 【12-17】受击 / 死亡音（此前四个角色一个都没有）。
+            // 轻甲（游侠/死灵）用更尖更快的 Hit9，重甲/施法（骑士/法师）用更厚的 Hit8；
+            // 死亡按体型：骑士/游侠 Bubble2（短促），法师/死灵 Bubble（更暗更长）。
+            SetCharVoice(knight, "Hurt/Hit8.wav", "Death/Bubble2.wav");
+            SetCharVoice(ranger, "Hurt/Hit9.wav", "Death/Bubble2.wav");
+            SetCharVoice(mage, "Hurt/Hit8.wav", "Death/Bubble.wav");
+            SetCharVoice(necro, "Hurt/Hit9.wav", "Death/Bubble.wav");
+
             return new[] { knight, ranger, mage, necro };
+        }
+
+        /// <summary>角色受击/死亡音（12-17 补）。MakeChar 已经保存过一次，这里改完再存。</summary>
+        static void SetCharVoice(CharacterData c, string hurtFile, string deathFile)
+        {
+            c.hurtSfx = LoadClip(ART + "10_SFX/" + hurtFile);
+            c.deathSfx = LoadClip(ART + "10_SFX/" + deathFile);
+            Save(c, $"{DATA_DIR}/{c.name}.asset");
         }
 
         static CharacterData MakeChar(string file, CharacterId id, string name,
@@ -472,7 +531,7 @@ namespace BrotatoLike.EditorTools
                 hpFactor: 1.8f, speed: 2.6f, contact: 12f, kbResist: 0.3f, gold: 2,
                 sprite: ART + "02_Enemies/HeavyArmor/masked_orc_idle_anim_f0.png",
                 framePrefix: ART + "02_Enemies/HeavyArmor/masked_orc_run_anim_f", frameCount: 4,
-                xp: 3);   // 血量墙 = M1 的"精英"，经验按 3 倍给
+                xp: 3, deathSfx: "Death/Bubble.wav");   // 血量墙 = M1 的"精英"，经验按 3 倍给；死亡更沉
 
             // ---- 兽人萨满（§6.1 #5）：第一个远程单位 ----
             //
@@ -531,7 +590,8 @@ namespace BrotatoLike.EditorTools
             var bomber = MakeEnemy("Enm_Bomber", "自爆虫", EnemyBehavior.Exploder,
                 hpFactor: 0.7f, speed: 4.2f, contact: 4f, kbResist: 0f, gold: 1,
                 sprite: ART + "02_Enemies/BomberSlug/slug_anim_f0.png",
-                framePrefix: ART + "02_Enemies/BomberSlug/slug_anim_f", frameCount: 4);
+                framePrefix: ART + "02_Enemies/BomberSlug/slug_anim_f", frameCount: 4,
+                deathSfx: "Death/Explosion6.wav");   // 自爆虫：死亡/引爆都是爆炸声
             bomber.explodeRange = 1.5f;
             bomber.fuseTime = 0.45f;
             bomber.explodeRadius = 2.2f;
@@ -546,7 +606,8 @@ namespace BrotatoLike.EditorTools
             var ghost = MakeEnemy("Enm_Ghost", "幽灵", EnemyBehavior.Chase,
                 hpFactor: 1.2f, speed: 3.5f, contact: 10f, kbResist: 0.4f, gold: 2,
                 sprite: ART + "02_Enemies/Wogol/wogol_idle_anim_f0.png",
-                framePrefix: ART + "02_Enemies/Wogol/wogol_run_anim_f", frameCount: 4, xp: 2);
+                framePrefix: ART + "02_Enemies/Wogol/wogol_run_anim_f", frameCount: 4, xp: 2,
+                deathSfx: "Death/Bubble.wav");
             ghost.ignoreSeparation = true;
             ghost.tint = new Color(0.85f, 0.85f, 1f, 0.62f);
             ghost.spriteScale = 1.1f;
@@ -566,7 +627,8 @@ namespace BrotatoLike.EditorTools
             var enemyNecro = MakeEnemy("Enm_EnemyNecro", "敌方死灵", EnemyBehavior.Summoner,
                 hpFactor: 1.0f, speed: 2.8f, contact: 6f, kbResist: 0f, gold: 3,
                 sprite: ART + "02_Enemies/_备用_Alternates/chort_idle_anim_f0.png",
-                framePrefix: ART + "02_Enemies/_备用_Alternates/chort_run_anim_f", frameCount: 4, xp: 3);
+                framePrefix: ART + "02_Enemies/_备用_Alternates/chort_run_anim_f", frameCount: 4, xp: 3,
+                deathSfx: "Death/Bubble.wav");
             enemyNecro.summons = tinyZombie;
             enemyNecro.summonCooldown = 6f;
             enemyNecro.summonCap = 10;
@@ -580,7 +642,8 @@ namespace BrotatoLike.EditorTools
             var heavy = MakeEnemy("Enm_Heavy", "重甲兵", EnemyBehavior.Chase,
                 hpFactor: 2.5f, speed: 2.2f, contact: 12f, kbResist: 0.75f, gold: 3,
                 sprite: ART + "02_Enemies/_备用_Alternates/orc_warrior_idle_anim_f0.png",
-                framePrefix: ART + "02_Enemies/_备用_Alternates/orc_warrior_run_anim_f", frameCount: 4, xp: 3);
+                framePrefix: ART + "02_Enemies/_备用_Alternates/orc_warrior_run_anim_f", frameCount: 4, xp: 3,
+                deathSfx: "Death/Bubble.wav");
             heavy.spriteScale = 1.25f;
             heavy.tint = new Color(0.82f, 0.84f, 0.95f);   // 铁灰，读作"这东西很硬"
             Save(heavy, $"{DATA_DIR}/Enm_Heavy.asset");
@@ -592,7 +655,8 @@ namespace BrotatoLike.EditorTools
             var ogreChief = MakeEnemy("Enm_OgreChief", "食人魔首领", EnemyBehavior.Boss,
                 hpFactor: 30f, speed: 2.8f, contact: 12f, kbResist: 0.85f, gold: 40,
                 sprite: ART + "02_Enemies/_备用_Alternates/big_zombie_idle_anim_f0.png",
-                framePrefix: ART + "02_Enemies/_备用_Alternates/big_zombie_run_anim_f", frameCount: 4, xp: 15);
+                framePrefix: ART + "02_Enemies/_备用_Alternates/big_zombie_run_anim_f", frameCount: 4, xp: 15,
+                deathSfx: "Death/Explosion5.wav");
             ogreChief.isBoss = true;
             ogreChief.spriteScale = 2.3f;
             ogreChief.soulDrop = 10;
@@ -607,7 +671,8 @@ namespace BrotatoLike.EditorTools
             var necroKing = MakeEnemy("Enm_NecroKing", "死灵王", EnemyBehavior.Boss,
                 hpFactor: 50f, speed: 3.0f, contact: 10f, kbResist: 0.9f, gold: 60,
                 sprite: ART + "02_Enemies/EnemyMage/wizzard_f_idle_anim_f0.png",
-                framePrefix: ART + "02_Enemies/EnemyMage/wizzard_f_idle_anim_f", frameCount: 4, xp: 20);
+                framePrefix: ART + "02_Enemies/EnemyMage/wizzard_f_idle_anim_f", frameCount: 4, xp: 20,
+                deathSfx: "Death/Explosion5.wav");
 
             // isBoss / tint 必须在 MakeEnemy 之后再设，所以要再存一次 ——
             // MakeEnemy 内部已经 Save 过，但那时这两个字段还是默认值。
@@ -625,7 +690,8 @@ namespace BrotatoLike.EditorTools
 
         static EnemyData MakeEnemy(string file, string name, EnemyBehavior behavior,
             float hpFactor, float speed, float contact, float kbResist, int gold, string sprite,
-            string framePrefix = null, int frameCount = 4, int xp = 1)
+            string framePrefix = null, int frameCount = 4, int xp = 1,
+            string deathSfx = "Death/Bubble2.wav")
         {
             var e = LoadOrNew<EnemyData>($"{DATA_DIR}/{file}.asset");
             e.displayName = name;
@@ -638,6 +704,8 @@ namespace BrotatoLike.EditorTools
             e.xpDrop = xp;
             e.sprite = LoadSprite(sprite);
             e.animFrames = string.IsNullOrEmpty(framePrefix) ? null : LoadFrames(framePrefix, frameCount);
+            // 【12-17】死亡音默认 Bubble2（短促湿响）；大体型/Boss 由调用方传 Bubble / Explosion5。
+            e.deathSfx = LoadClip(ART + "10_SFX/" + deathSfx);
             Save(e, $"{DATA_DIR}/{file}.asset");
             return e;
         }
@@ -692,6 +760,12 @@ namespace BrotatoLike.EditorTools
             s.damageGrowthPerWave = 1.06f;
             s.attackSpeedGrowthPerWave = 1.03f;
             s.maxDamageMultiplier = 8f;
+
+            // 【12-17】召唤 / 消散音（此前召唤完全静音）
+            // 主层 Spirit（1.5s 幽魂上升）+ 延迟 20ms 的 Bounce3（骨节拼合）。
+            s.summonSfx = LoadClip(ART + "10_SFX/Skill/Spirit.wav");
+            s.summonBoneSfx = LoadClip(ART + "10_SFX/Death/Bounce3.wav");
+            s.dismissSfx = LoadClip(ART + "10_SFX/Death/Bounce3.wav");
 
             s.sprite = LoadSprite(ART + "04_Summons/Skeleton/skelet_idle_anim_f0.png");
             Save(s, $"{DATA_DIR}/Sum_Skeleton.asset");

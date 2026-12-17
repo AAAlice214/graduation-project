@@ -246,6 +246,12 @@ namespace BrotatoLike.Player
             // TakeDamage 是同步的：这一下打死人时 OnDie 已经跑过了，别再叠一层受击反馈
             if (!Health.IsAlive) return;
 
+            // 【12-17】受击音：此前四个角色都没有受击音（受伤只有闪红/震屏，完全没有声音）。
+            // 放在无敌帧和存活检查之后：被无敌帧挡掉的伤害不该响；致死那一下走 OnDie 的死亡音。
+            // priority 16 是第一档（0 最高）：不能被割草时的命中/死亡声盖掉。
+            if (character != null && character.hurtSfx != null)
+                Sfx.Play(character.hurtSfx, transform.position, 0.85f, 1f, 0.05f, 0.06f, 16, 1);
+
             // 受击反馈四件套：角色闪红 + 火花 + 屏幕震动 + 红屏闪。
             // 玩家只有"被打"这一种受伤来源，所以反馈必须给足，不然会以为自己没掉血。
             if (_sr != null) { _sr.color = new Color(1f, 0.5f, 0.5f, 1f); _hurtFlash = 0.12f; }
@@ -284,6 +290,10 @@ namespace BrotatoLike.Player
         {
             if (IsDead) return;
             IsDead = true;
+
+            // 【12-17】角色死亡音（CharacterData.deathSfx）。1 层并发，最高优先级档。
+            if (character != null && character.deathSfx != null)
+                Sfx.Play(character.deathSfx, transform.position, 0.9f, 1f, 0.04f, 0.1f, 8, 1);
 
             // 死亡表现：角色立刻消失（留个放大的残影），爆散 + 烟雾放大播放，屏幕重震 + 红屏
             if (_sr != null)

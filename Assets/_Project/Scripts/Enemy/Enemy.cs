@@ -65,6 +65,7 @@ namespace BrotatoLike.Enemy
         float _fuseBlink;       // 引信闪烁计时
         bool _fuseOn;           // 引信闪烁当前是红还是原色
         bool _exploded;         // 死于自爆（Die 里据此跳过金币/经验，见注释）
+        bool _dead;             // 死亡链只走一次（ExplodeSelf 直接调 Die，Update 的兜底也可能再进来）
 
         // 召唤状态（仅 Summoner 用）
         float _summonTimer;
@@ -767,6 +768,21 @@ namespace BrotatoLike.Enemy
 
         void Die()
         {
+            if (_dead) return;
+            _dead = true;
+
+            // 【12-17】死亡音：此前敌人死亡完全静音（只有命中音），打死怪没有"噗"的反馈。
+            // 派发规则：
+            //   · 普通怪 0.62 / Boss 0.95，Boss 音高 0.85（更沉更大），普通怪 1.0
+            //   · pitch 抖动 ±8%：同一帧打死 5 只不会像同一个喇叭连放 5 次
+            //   · 最小间隔 30ms + 同时最多 5 层：群怪同帧死亡不叠成爆音（留 5 层保证"听得见"）
+            //   · 音源位置 = 怪物位置；2D 池不衰减，所以远处也能听到（保证"从来不缺"）
+            if (data != null && data.deathSfx != null)
+                Sfx.Play(data.deathSfx, transform.position,
+                    data.isBoss ? 0.95f : 0.62f,
+                    data.isBoss ? 0.85f : 1f,
+                    0.08f, 0.03f, 96, 5);
+
             // 自爆死亡（_exploded）不给经济奖励：金币/经验/总击杀数都跳过。
             // 理由见 ExplodeSelf 的注释 —— 引雷必须比打死它亏，否则惩罚贴身变成奖励贴身。
             // 分裂照做：自爆怪不是 Splitter，这个判断对它天然无影响；Splitter 被打死时正常分裂。

@@ -42,6 +42,14 @@ namespace BrotatoLike.Data
         public float deathExplosionDamage = 4f;
         public float deathExplosionRadius = 1.5f;
 
+        [Header("音效（12-17 补：召唤/消散此前都没有声音）")]
+        [Tooltip("召唤出现音（主层：幽魂上升感，Skill/Spirit）")]
+        public AudioClip summonSfx;
+        [Tooltip("召唤第二层（骨响/骨节拼合感，延迟 20ms 叠播，可选）")]
+        public AudioClip summonBoneSfx;
+        [Tooltip("消散音（寿命到期自爆时播，静默回收/换波时静音）")]
+        public AudioClip dismissSfx;
+
         // ---------- 波次折算（唯一实现：SummonController 用，HUD 预览也用） ----------
         // 放在 SO 上而不是各自算一遍：两处公式一旦漂移，就会出现"HUD 说 9 伤、实际打 5 伤"这种
         // 找半天找不到的 bug。

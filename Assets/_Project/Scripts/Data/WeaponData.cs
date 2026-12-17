@@ -48,9 +48,40 @@ namespace BrotatoLike.Data
         [Tooltip("击退米数。大剑=2.5，弓=0，法师=0.3")] public float knockback = 2.5f;
         [Tooltip("弹道速度（仅 Projectile 用），米/秒")] public float projectileSpeed = 9f;
 
+        // ==================== 音效（12-17 重做） ====================
+        // 每把武器有：出手主层 + 可选的出手第二层（叠播），命中音，以及投射物专用的落点爆炸音。
+        // 为什么要"第二层"而不是换一个更响的文件：单一素材很难同时表达两件事——
+        // 弓 = 弦响 + 箭风，法师 = 破空 + 火焰。两层错开 20~30ms 叠播，听感才是"复合动作"。
+        //
+        // 音高/音量全部留在数据里而不是写死在 WeaponBase：
+        //   大剑 0.92 压低 7183Hz 的挥砍亮感（"刺耳"的主因），弓 1.0 保留清脆，死灵 1.1 让暗魔法更短促。
+        [Header("音效：出手")]
+        [Tooltip("出手音主层（挥砍/放箭/施法）")] public AudioClip fireSfx;
+        [Tooltip("出手音第二层（可选，与主层叠播：弓弦+箭风、魔法+火焰）")] public AudioClip fireSfx2;
+        [Tooltip("第二层音量（相对主层）")] [Range(0f, 1f)] public float fireSfx2Volume = 0.6f;
+        [Tooltip("第二层延迟，秒。弓约 0.02（弦先响），法师约 0.02")] public float fireSfx2Delay = 0.02f;
+        [Range(0f, 1f)] public float fireSfxVolume = 0.65f;
+        [Tooltip("出手音音高。< 1 更沉/更厚，> 1 更短促。大剑 0.92、死灵 1.1")]
+        public float firePitch = 1f;
+
+        [Header("音效：命中")]
+        [Tooltip("命中音（近战 / 直线穿透 / 单体投射物）")] public AudioClip hitSfx;
+        [Range(0f, 1f)] public float hitSfxVolume = 0.45f;
+        [Tooltip("命中音音高。大剑 0.95（更厚，压低刺耳高频）")]
+        public float hitPitch = 1f;
+
+        [Header("音效：爆炸（仅投射物落点用）")]
+        [Tooltip("投射物落点爆炸主声。为空则沿用 hitSfx（单体弹，例如死灵）")]
+        public AudioClip explodeSfx;
+        [Tooltip("爆炸尾音 / 扩散层（可选，延迟播放，制造「范围很大」的余响）")]
+        public AudioClip explodeSfx2;
+        [Range(0f, 1f)] public float explodeSfxVolume = 0.75f;
+        [Range(0f, 1f)] public float explodeSfx2Volume = 0.55f;
+        [Tooltip("尾音延迟，秒。50ms 让主声先砸下去，尾音再铺开")]
+        public float explodeSfx2Delay = 0.05f;
+        public float explodePitch = 1f;
+
         [Header("特效")]
-        public AudioClip fireSfx;
-        public AudioClip hitSfx;
         public GameObject hitFxPrefab;
         [Tooltip("挥砍特效序列帧（08_FX 的横向条带，由 DemoSceneBuilder 切片后填入）")]
         public Sprite[] slashFx;

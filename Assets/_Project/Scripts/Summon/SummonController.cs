@@ -13,6 +13,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using BrotatoLike.Combat;
+using BrotatoLike.Core;
 using BrotatoLike.Data;
 
 namespace BrotatoLike.Summon
@@ -255,6 +256,11 @@ namespace BrotatoLike.Summon
                         new Color(0.62f, 1f, 0.72f, 0.9f), 30, scaleTo: 1.4f,
                         rotationDeg: Random.Range(0f, 360f));
             }
+
+            // 【12-17】消散音：寿命到期自爆（silent=false）时播；
+            // 换波/重开静默回收（silent=true）不播 —— 否则波末清场会突然"咔"一片。
+            if (!silent && data != null && data.dismissSfx != null)
+                Sfx.Play(data.dismissSfx, transform.position, 0.5f, 1f, 0.06f, 0.1f, 80, 3);
 
             Destroy(gameObject);
         }
